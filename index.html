@@ -279,10 +279,10 @@
     -webkit-tap-highlight-color: transparent;
     pointer-events: auto;
   }
-  #gMari  { left: 8%;  bottom: 10px; height: 120px; transition: opacity .4s; }
-  #gBag   { left: 70%; bottom: 10px; height: 70px;  cursor: grab; }
-  #gBush  { right: 8%; bottom: 20px; height: 110px; }
-  #gShovel{ left: 40%; bottom: 10px; height: 90px;  cursor: grab; }
+#gMari  { left: 8%;  bottom: 10px; height: 120px; transition: opacity .4s; z-index: 4; }
+#gBag   { left: 70%; bottom: 10px; height: 70px;  cursor: grab; z-index: 5; }
+#gBush  { right: 8%; bottom: 20px; height: 110px; z-index: 2; }
+ #gShovel{ left: 40%; bottom: 10px; height: 90px;  cursor: grab; z-index: 5; }
   .garden.dragover #gBush,
   .garden.dragover #gMari { outline: 2px dashed var(--rose); outline-offset: 4px; }
 
@@ -1346,7 +1346,7 @@
   /* ---------- САД / ПЕРЕТАСКИВАНИЕ ---------- */
   let gardenInited = false;
 
-  function initGarden() {
+    function initGarden() {
     if (gardenInited) return;
     gardenInited = true;
 
@@ -1366,6 +1366,7 @@
     let offsetX = 0, offsetY = 0;
     let bagOffsetX = 0, bagOffsetY = 0;
     let activePointer = null;
+    let lastPointerX = 0, lastPointerY = 0;
 
     function setHint(t) { if (hint) hint.textContent = t; }
     function getRect()  { return garden.getBoundingClientRect(); }
@@ -1377,6 +1378,7 @@
       dragging = el;
       activePointer = pointerId;
       el.classList.add('carried');
+      el.style.zIndex = '10';
 
       const r = getRect();
       offsetX = (clientX - r.left) - el.offsetLeft;
@@ -1390,6 +1392,9 @@
 
     function moveDrag(clientX, clientY) {
       if (!dragging) return;
+
+      lastPointerX = clientX;
+      lastPointerY = clientY;
 
       const r = getRect();
       let x = (clientX - r.left) - offsetX;
@@ -1413,6 +1418,7 @@
       if (!dragging) return;
       const el = dragging;
       el.classList.remove('carried');
+      el.style.zIndex = '';
       dragging = null;
       activePointer = null;
 
@@ -1420,25 +1426,28 @@
       handleDrop(el, target);
     }
 
+    function pointInRect(px, py, rect, pad) {
+      pad = pad || 0;
+      return px >= rect.left - pad && px <= rect.right + pad &&
+             py >= rect.top  - pad && py <= rect.bottom + pad;
+    }
+
     function getDropTarget(el) {
-      const er = el.getBoundingClientRect();
-      const cx = er.left + er.width / 2;
-      const cy = er.top  + er.height / 2;
+      const px = lastPointerX;
+      const py = lastPointerY;
 
       function hit(target, pad) {
         if (!target) return false;
-        pad = pad || 0;
-        const tr = target.getBoundingClientRect();
-        return cx >= tr.left - pad && cx <= tr.right + pad &&
-               cy >= tr.top  - pad && cy <= tr.bottom + pad;
+        return pointInRect(px, py, target.getBoundingClientRect(), pad);
       }
 
-      if (hit(mari, 30)) return mari;
-      if (hit(bush, 30)) return bush;
+      if (hit(bush, 60)) return bush;
+      if (hit(mari, 40)) return mari;
       return null;
     }
 
     function handleDrop(el, target) {
+      // ШАГ 1: мешок на Мари
       if (step === 0 && el === bag && target === mari) {
         bag.style.left   = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
         bag.style.top    = (mari.offsetTop  + mari.offsetHeight * 0.55) + 'px';
@@ -1450,6 +1459,7 @@
         return;
       }
 
+      // ШАГ 2: Мари к кусту
       if (step === 1 && el === mari && target === bush) {
         mari.style.left   = (bush.offsetLeft - mari.offsetWidth - 10) + 'px';
         mari.style.top    = '';
@@ -1463,6 +1473,7 @@
         return;
       }
 
+      // ШАГ 3: лопата на куст → яма
       if (step === 2 && el === shovel && target === bush) {
         bush.src = IMG_BUSH_PIT;
         beep(90, 0.3, 'square', 0.07);
@@ -1471,6 +1482,7 @@
         return;
       }
 
+      // ШАГ 4: мешок в яму
       if (step === 3 && el === bag && target === bush) {
         bag.style.transition = 'all .6s ease';
         bag.style.left    = (bush.offsetLeft + bush.offsetWidth * 0.3) + 'px';
@@ -1485,12 +1497,19 @@
         return;
       }
 
+      // Защита: мешок к кусту, когда Мари не там
       if (step === 1 && el === bag && target === bush) {
         glitch(garden);
         beep(100, 0.2, 'square', 0.07);
         setHint('сначала перетащи Мари к розам');
         return;
       }
+
+      // Ничего не совпало
+      if (step === 0) setHint('перетащи мешок на Мари');
+      else if (step === 1) setHint('перетащи Мари к розам');
+      else if (step === 2) setHint('перетащи лопату на куст');
+      else if (step === 3) setHint('сбрось мешок в яму');
     }
 
     [bag, shovel, mari].forEach(function (el) {
@@ -1498,6 +1517,8 @@
         if (e.button !== undefined && e.button !== 0) return;
         e.preventDefault();
         e.stopPropagation();
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
         try { el.setPointerCapture(e.pointerId); } catch (err) {}
         startDrag(el, e.clientX, e.clientY, e.pointerId);
       });
@@ -1526,7 +1547,6 @@
       endDrag();
     });
   }
-
   /* ---------- КУЛЬТ РОЗЫ ---------- */
   function resetArchive() {
     state.archiveStep = 0;
