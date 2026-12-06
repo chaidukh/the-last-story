@@ -1212,12 +1212,21 @@
   function normalize(s) {
     return s.toLowerCase().replace(/\s+/g, ' ').trim();
   }
-  function checkPassword() {
+   function checkPassword() {
     const input = document.getElementById('answer');
     const val = normalize(input.value);
     if (val === PASSWORD) {
       beep(440, 0.15, 'sine', 0.06);
-      goTo('0b');
+
+      // Прямой показ layer0b, без goTo
+      var l0 = document.getElementById('layer0');
+      var l0b = document.getElementById('layer0b');
+      if (l0) { l0.classList.remove('active'); l0.classList.add('exit'); }
+      if (l0b) { l0b.classList.add('active'); }
+      state.layer = '0b';
+      updateDolls();
+      setTimeout(function () { initLayer0b(); }, 400);
+
     } else {
       glitch(document.querySelector('#layer0 .paper'));
       state.errors++;
@@ -1225,22 +1234,38 @@
       if (state.errors >= 3) { screamer(); state.errors = 0; }
     }
   }
-  document.getElementById('submitBtn').addEventListener('click', checkPassword);
-  document.getElementById('answer').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') checkPassword();
+  var submitBtn = document.getElementById('submitBtn');   
+  submitBtn.addEventListener('click', checkPassword);   
+  submitBtn.addEventListener('touchstart', function (e) {     e.preventDefault();     
+  checkPassword();   }, { passive: false });
+    document.getElementById('answer').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.keyCode === 13) {
+      e.preventDefault();
+      checkPassword();
+    }
   });
-
   /* ---------- детское письмо ---------- */
   function initLayer0b() {
     var d = document.getElementById('childDrawing');
     if (!d || d.dataset.bound) return;
     d.dataset.bound = '1';
-    d.addEventListener('click', function () {
-      this.src = 'house_dark.png';
+
+    var handled = false;
+
+    function onTap(e) {
+      if (handled) return;
+      handled = true;
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+
+      d.src = 'house_dark.png';
       glitch(document.querySelector('#layer0b .paper'));
       beep(70, 0.5, 'sawtooth', 0.12);
       setTimeout(function () { goTo(1); }, 1400);
-    });
+    }
+
+    d.addEventListener('click', onTap);
+    d.addEventListener('touchstart', onTap, { passive: false });
+    d.addEventListener('pointerdown', onTap);
   }
 
   /* ---------- письмо матери ---------- */
