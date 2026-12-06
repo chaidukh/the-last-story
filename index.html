@@ -307,13 +307,14 @@
     0%   { transform: rotate(-2deg) translateY(0); }
     100% { transform: rotate(2deg) translateY(-3px); }
   }
-  .garden {
+   .garden {
     position: relative;
     margin: 18px 0 10px;
     height: 220px;
     background: rgba(58,74,53,.12);
     border: 1px solid rgba(0,0,0,.2);
     overflow: hidden;
+    touch-action: none;
   }
   .g-item {
     position: absolute;
@@ -965,10 +966,10 @@
 
     <!-- игровое поле -->
     <div class="garden" id="garden">
-      <img id="gMari" class="g-item" src="mariwalk.png" alt="Мари" draggable="false">
-      <img id="gBag"  class="g-item" src="bag.png" alt="мешок" draggable="true">
+      <img id="gMari" class="g-item" src="mariwalk.png" alt="Мари">
+      <img id="gBag"  class="g-item" src="bag.png" alt="мешок">
       <img id="gBush" class="g-item" src="bush.png" alt="куст">
-      <img id="gShovel" class="g-item" src="shovel.png" alt="лопата" draggable="true">
+      <img id="gShovel" class="g-item" src="shovel.png" alt="лопата">
     </div>
 
     <div class="note" id="gardenHint">возьми удобрение</div>
@@ -1417,169 +1418,183 @@
       setTimeout(function () { goTo(2); }, 1600);
     });
   }
-    /* ---------- САД / ПЕРЕТАСКИВАНИЕ ---------- */
-let gardenInited = false;
+  /* ---------- САД / ПЕРЕТАСКИВАНИЕ (pointer events) ---------- */
+  let gardenInited = false;
 
-function initGarden() {
-  if (gardenInited) return;
-  gardenInited = true;
+  function initGarden() {
+    if (gardenInited) return;
+    gardenInited = true;
 
-  const bag    = document.getElementById('gBag');
-  const shovel = document.getElementById('gShovel');
-  const mari   = document.getElementById('gMari');
-  const bush   = document.getElementById('gBush');
-  const garden = document.getElementById('garden');
-  const hint   = document.getElementById('gardenHint');
+    const bag    = document.getElementById('gBag');
+    const shovel = document.getElementById('gShovel');
+    const mari   = document.getElementById('gMari');
+    const bush   = document.getElementById('gBush');
+    const garden = document.getElementById('garden');
+    const hint   = document.getElementById('gardenHint');
 
-  const IMG_BUSH_PIT = 'pit.png';
+    const IMG_BUSH_PIT = 'pit.png';
 
-  let step = 0;        // 0 старт, 1 мешок у Мари, 2 Мари у куста, 3 яма выкопана, 4 готово
-  let dragging = null;
-  let bagOffsetX = 0, bagOffsetY = 0; // смещение мешка относительно Мари
+    let step = 0;        // 0 старт, 1 мешок у Мари, 2 Мари у куста, 3 яма выкопана, 4 готово
+    let dragging = null; // текущий перетаскиваемый элемент
+    let offsetX = 0, offsetY = 0;
+    let bagOffsetX = 0, bagOffsetY = 0;
 
-  function setHint(t) { if (hint) hint.textContent = t; }
+    function setHint(t) { if (hint) hint.textContent = t; }
 
-  // --- обработчики dragstart / dragend ---
-  [bag, shovel, mari].forEach(function (el) {
-       el.addEventListener('dragstart', function (e) {
-      if (this.draggable !== true) { e.preventDefault(); return; }
-      dragging = this;
-      this.classList.add('carried');
-      e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData('text/plain', this.id);
+    function getRect() { return garden.getBoundingClientRect(); }
 
-      // если тащим Мари и мешок уже прикреплён — запоминаем смещение мешка
-      if (this === mari && step >= 1 && step < 4) {
+    // --- начать перетаскивание ---
+    function startDrag(el, e) {
+      if (el === mari && step === 0) return; // Мари нельзя тащить без мешка
+      if (el === bag && step === 1) return;  // мешок прилип к Мари
+
+      dragging = el;
+      el.classList.add('carried');
+
+      const r = getRect();
+      const pt = e.touches ? e.touches[0] : e;
+      offsetX = (pt.clientX - r.left) - el.offsetLeft;
+      offsetY = (pt.clientY - r.top)  - el.offsetTop;
+
+      // если тащим Мари с мешком — запоминаем смещение мешка
+      if (el === mari && step >= 1 && step < 4) {
         bagOffsetX = bag.offsetLeft - mari.offsetLeft;
         bagOffsetY = bag.offsetTop  - mari.offsetTop;
       }
-    });
 
-    el.addEventListener('dragend', function () {
-      this.classList.remove('carried');
+      e.preventDefault();
+    }
+
+    // --- процесс перетаскивания ---
+    function moveDrag(e) {
+      if (!dragging) return;
+      e.preventDefault();
+
+      const r = getRect();
+      const pt = e.touches ? e.touches[0] : e;
+      let x = (pt.clientX - r.left) - offsetX;
+      let y = (pt.clientY - r.top)  - offsetY;
+
+      // ограничиваем в пределах поля
+      x = Math.max(0, Math.min(x, r.width  - dragging.offsetWidth));
+      y = Math.max(0, Math.min(y, r.height - dragging.offsetHeight));
+
+      dragging.style.left = x + 'px';
+      dragging.style.top  = y + 'px';
+      dragging.style.bottom = 'auto';
+
+      // мешок следует за Мари
+      if (dragging === mari && step >= 1 && step < 4) {
+        bag.style.left = (x + bagOffsetX) + 'px';
+        bag.style.top  = (y + bagOffsetY) + 'px';
+        bag.style.bottom = 'auto';
+      }
+    }
+
+    // --- закончить перетаскивание ---
+    function endDrag(e) {
+      if (!dragging) return;
+      const el = dragging;
+      el.classList.remove('carried');
       dragging = null;
-      garden.classList.remove('dragover');
+
+      // определяем, куда бросили
+      const target = getDropTarget(el);
+      handleDrop(el, target);
+    }
+
+    // --- куда попал элемент (по координатам) ---
+    function getDropTarget(el) {
+      const er = el.getBoundingClientRect();
+      const cx = er.left + er.width / 2;
+      const cy = er.top  + er.height / 2;
+
+      function hit(target) {
+        const tr = target.getBoundingClientRect();
+        return cx >= tr.left && cx <= tr.right && cy >= tr.top && cy <= tr.bottom;
+      }
+
+      if (hit(mari)) return mari;
+      if (hit(bush)) return bush;
+      return null;
+    }
+
+    // --- обработка дропа ---
+    function handleDrop(el, target) {
+      // ШАГ 1: мешок на Мари
+      if (step === 0 && el === bag && target === mari) {
+        bag.style.left = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
+        bag.style.top  = (mari.offsetTop + mari.offsetHeight * 0.55) + 'px';
+        bag.style.bottom = 'auto';
+        bag.style.height = '50px';
+        step = 1;
+        beep(220, 0.15, 'sine', 0.05);
+        setHint('перетащи Мари к розам');
+        return;
+      }
+
+      // ШАГ 2: Мари к кусту
+      if (step === 1 && el === mari && target === bush) {
+        mari.style.left = (bush.offsetLeft - mari.offsetWidth - 10) + 'px';
+        mari.style.top  = '';
+        mari.style.bottom = '20px';
+        bag.style.left = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
+        bag.style.top  = (mari.offsetTop + mari.offsetHeight * 0.55) + 'px';
+        bag.style.bottom = 'auto';
+        step = 2;
+        beep(180, 0.2, 'sine', 0.06);
+        setHint('выкопай яму лопатой');
+        return;
+      }
+
+      // ШАГ 3: лопата на куст → яма
+      if (step === 2 && el === shovel && target === bush) {
+        bush.src = IMG_BUSH_PIT;
+        beep(90, 0.3, 'square', 0.07);
+        step = 3;
+        setHint('сбрось мешок в яму, не открывая');
+        return;
+      }
+
+      // ШАГ 4: мешок в яму
+      if (step === 3 && el === bag && target === bush) {
+        bag.style.transition = 'all .6s ease';
+        bag.style.left = (bush.offsetLeft + bush.offsetWidth * 0.3) + 'px';
+        bag.style.top  = (bush.offsetTop + bush.offsetHeight * 0.5) + 'px';
+        bag.style.opacity = '0';
+        step = 4;
+        beep(60, 0.6, 'sawtooth', 0.1);
+        setTimeout(function () {
+          glitch(document.getElementById('clipping1'));
+          goTo('1b');
+        }, 1200);
+        return;
+      }
+
+      // защита: мешок к кусту, когда Мари не там
+      if (step === 1 && el === bag && target === bush) {
+        glitch(garden);
+        beep(100, 0.2, 'square', 0.07);
+        setHint('сначала перетащи Мари к розам');
+        return;
+      }
+
+      // если дроп не попал — возвращаем на место (не обязательно, можно оставить где упало)
+    }
+
+    // --- слушатели на элементы ---
+    [bag, shovel, mari].forEach(function (el) {
+      el.addEventListener('mousedown', function (e) { startDrag(el, e); });
+      el.addEventListener('touchstart', function (e) { startDrag(el, e); }, { passive: false });
     });
-  });
 
-  // --- Мари перетаскивается вместе с мешком ---
-  // Используем dragover на garden, чтобы позиция обновлялась стабильно
-  garden.addEventListener('dragover', function (e) {
-    if (dragging === mari && step >= 1 && step < 4) {
-      e.preventDefault();
-      const r = garden.getBoundingClientRect();
-      const mx = e.clientX - r.left;
-      const my = e.clientY - r.top;
-      // ставим Мари по курсору (центр картинки)
-      mari.style.left = (mx - mari.offsetWidth / 2) + 'px';
-      mari.style.top  = (my - mari.offsetHeight / 2) + 'px';
-      mari.style.bottom = 'auto';
+    document.addEventListener('mousemove', moveDrag);
+    document.addEventListener('touchmove', moveDrag, { passive: false });
 
-      // мешок следует за Мари (смещение bagOffsetX/Y)
-      bag.style.left = (parseInt(mari.style.left, 10) + bagOffsetX) + 'px';
-      bag.style.top  = (parseInt(mari.style.top, 10)  + bagOffsetY) + 'px';
-      bag.style.bottom = 'auto';
-    }
-  });
-
-  function allow(el, on) {
-    if (on) el.classList.add('dragover'); else el.classList.remove('dragover');
+    document.addEventListener('mouseup', endDrag);
+    document.addEventListener('touchend', endDrag);
+    document.addEventListener('touchcancel', endDrag);
   }
-
-  // --- ШАГ 1: мешок на Мари ---
-  mari.addEventListener('dragover', function (e) {
-    if (step === 0 && dragging === bag) { e.preventDefault(); allow(mari, true); }
-  });
-  mari.addEventListener('dragleave', function () { allow(mari, false); });
-  mari.addEventListener('drop', function (e) {
-    e.preventDefault();
-    allow(mari, false);
-    if (step !== 0 || dragging !== bag) return;
-
-    // мешок «прилипает» к Мари
-    bag.style.left = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
-    bag.style.top  = (mari.offsetTop + mari.offsetHeight * 0.55) + 'px';
-    bag.style.bottom = 'auto';
-    bag.style.height = '50px';
-    bag.style.pointerEvents = 'none';
-
-    mari.draggable = true; // теперь Мари можно тащить
-
-    step = 1;
-    beep(220, 0.15, 'sine', 0.05);
-    setHint('перетащи Мари к розам');
-  });
-
-  // --- ШАГ 2: Мари к кусту ---
-  bush.addEventListener('dragover', function (e) {
-    if ((step === 1 && dragging === mari) ||
-        (step === 2 && dragging === shovel) ||
-        (step === 3 && dragging === bag)) {
-      e.preventDefault();
-      allow(bush, true);
-    }
-  });
-  bush.addEventListener('dragleave', function () { allow(bush, false); });
-
-  bush.addEventListener('drop', function (e) {
-    e.preventDefault();
-    allow(bush, false);
-
-    // ШАГ 2: Мари у куста
-    if (step === 1 && dragging === mari) {
-      mari.style.left = (bush.offsetLeft - mari.offsetWidth - 10) + 'px';
-      mari.style.bottom = '20px';
-
-          // мешок переезжает вместе с Мари
-      bag.style.left = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
-      bag.style.top  = (mari.offsetTop + mari.offsetHeight * 0.55) + 'px';
-      bag.style.bottom = 'auto';
-      bag.style.pointerEvents = 'auto';
-
-      bag.style.pointerEvents = 'auto'; // теперь мешок снова можно тащить
-
-      step = 2;
-      beep(180, 0.2, 'sine', 0.06);
-      setHint('выкопай яму лопатой');
-      return;
-    }
-
-    // ШАГ 3: лопата на куст → меняем на яму
-    if (step === 2 && dragging === shovel) {
-      bush.src = IMG_BUSH_PIT;
-      beep(90, 0.3, 'square', 0.07);
-      step = 3;
-      setHint('сбрось мешок в яму, не открывая');
-      return;
-    }
-
-    // ШАГ 4: мешок в яму
-    if (step === 3 && dragging === bag) {
-      bag.style.transition = 'all .6s ease';
-      bag.style.left = (bush.offsetLeft + bush.offsetWidth * 0.3) + 'px';
-      bag.style.top  = (bush.offsetTop + bush.offsetHeight * 0.5) + 'px';
-      bag.style.opacity = '0';
-      step = 4;
-      beep(60, 0.6, 'sawtooth', 0.1);
-      setTimeout(function () {
-        glitch(document.getElementById('clipping1'));
-        goTo('1b');
-      }, 1200);
-      return;
-    }
-  });
-
-  // защита: мешок тащат к кусту, когда Мари ещё не там
-  bush.addEventListener('drop', function (e) {
-    if (step === 1 && dragging === bag) {
-      e.preventDefault();
-      allow(bush, false);
-      glitch(garden);
-      beep(100, 0.2, 'square', 0.07);
-      setHint('сначала перетащи Мари к розам');
-    }
-  });
-}
 
   /* ---------- КУЛЬТ РОЗЫ ---------- */
   function resetArchive() {
