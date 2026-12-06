@@ -1699,7 +1699,7 @@ function initGarden() {
     beep(220, 0.3, 'sine', 0.06);
     goTo(4);
   });
-     /* ---------- КОМНАТА С ФОНАРИКОМ ---------- */
+      /* ---------- КОМНАТА С ФОНАРИКОМ ---------- */
   let roomInited = false;
 
   const ROOM_SEQUENCE = [
@@ -1721,10 +1721,10 @@ function initGarden() {
     const points = document.getElementById('roomPoints');
     const door   = document.getElementById('escapeDoor');
 
-    let inputLocked = true;
     let finalPhase = false;
     let doorTimer = null;
     let sayTimer = null;
+    let sayHideTimer = null;
 
     // --- фонарик двигается сразу ---
     room.addEventListener('mousemove', function (e) {
@@ -1737,7 +1737,7 @@ function initGarden() {
 
     // --- показать реплику ---
     function showSay(text) {
-      clearTimeout(sayTimer);
+      clearTimeout(sayHideTimer);
       say.textContent = text;
       say.classList.add('show');
     }
@@ -1748,18 +1748,14 @@ function initGarden() {
     // --- вступление ---
     showSay('все это время они запрещали мне открывать дальнюю комнату и говорили, что там просто скользко. Но я ничего не смог с собой поделать.');
 
-    sayTimer = setTimeout(function () {
-      hideSay();
-      setTimeout(function () {
-        showSay('днём, я стащил ключ, чтобы сейчас незаметно, одним глазком посмотреть');
+    sayHideTimer = setTimeout(function () {
+      showSay('днём, я стащил ключ, чтобы сейчас незаметно, одним глазком посмотреть');
 
-        setTimeout(function () {
-          hideSay();
-          inputLocked = false;
-          if (hint) { hint.textContent = 'найди красную стрелку'; hint.style.opacity = '.35'; }
-          placePoint(0);
-        }, 3000);
-      }, 600);
+      setTimeout(function () {
+        hideSay();
+        if (hint) { hint.textContent = 'найди красную стрелку'; hint.style.opacity = '.35'; }
+        placePoint(0);
+      }, 3000);
     }, 3500);
 
     // --- точки ---
@@ -1807,7 +1803,6 @@ function initGarden() {
     // --- финал ---
     function startFinale() {
       finalPhase = true;
-      inputLocked = true;
 
       room.classList.add('idle-shake');
 
