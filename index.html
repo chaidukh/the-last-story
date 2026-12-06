@@ -282,49 +282,41 @@
     padding: 0 4px;
     border-radius: 1px;
     user-select: none;
+    transition: background .3s, color .3s;
+  }
+  .redacted.revealed {
+    background: transparent;
+    color: var(--rose);
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+    padding: 0;
+    user-select: text;
+    transform: rotate(-1deg);
+    display: inline-block;
   }
 
-  /* ===== РОЗЫ ===== */
-  .roses {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    margin: 20px 0 10px;
-    padding: 16px;
+  /* ===== САД / ПЕРЕТАСКИВАНИЕ ===== */
+  .garden {
+    position: relative;
+    margin: 18px 0 10px;
+    height: 220px;
     background: rgba(58,74,53,.12);
     border: 1px solid rgba(0,0,0,.2);
+    overflow: hidden;
   }
-  .rose {
-    aspect-ratio: 1;
-    border-radius: 50%;
-    cursor: pointer;
-    position: relative;
-    transition: transform .2s, filter .3s;
-    background: radial-gradient(circle at 35% 35%, #a8324a 0%, #6b1f2a 55%, #3d0f18 100%);
-    box-shadow: inset 0 0 10px rgba(0,0,0,.5), 0 3px 8px rgba(0,0,0,.4);
+  .g-item {
+    position: absolute;
+    user-select: none;
+    -webkit-user-drag: element;
   }
-  .rose::before {
-    content: '';
-    position: absolute; inset: 18%;
-    border-radius: 50%;
-    border: 1.5px solid rgba(255,255,255,.12);
-    border-top-color: transparent;
-    border-left-color: transparent;
-    transform: rotate(20deg);
-  }
-  .rose:hover { transform: scale(1.08); filter: brightness(1.15); }
-  .rose.faded {
-    background: radial-gradient(circle at 35% 35%, #7a5a62 0%, #4a3038 55%, #2a181e 100%);
-    filter: saturate(.3) brightness(.75);
-  }
-  .rose.wrong {
-    animation: wither .5s forwards;
-  }
-  @keyframes wither {
-    0% { transform: scale(1); }
-    40% { transform: scale(.8) rotate(15deg); filter: grayscale(1) brightness(.4); }
-    100% { transform: scale(.3) rotate(45deg); opacity: 0; }
-  }
+  #gMari  { left: 8%;  bottom: 10px; height: 120px; transition: left .5s ease, opacity .4s; }
+  #gBag   { left: 70%; bottom: 10px; height: 70px;  cursor: grab; transition: transform .2s; }
+  #gBag.carried { cursor: grabbing; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); transform: translateY(-4px); }
+  #gBush  { right: 8%; bottom: 20px; height: 110px; }
+  #gShovel{ left: 40%; bottom: 10px; height: 90px;  cursor: grab; transition: transform .2s; }
+  .garden.dragover #gBush,
+  .garden.dragover #gMari { outline: 2px dashed var(--rose); outline-offset: 4px; }
+
   .note {
     font-family: 'Caveat', cursive;
     font-size: 19px;
@@ -368,6 +360,17 @@
     position: absolute; top: 6px; right: 10px;
     color: var(--garden); font-size: 18px; font-weight: bold;
   }
+  .item.correct {
+    background: rgba(58,74,53,.18);
+    border-color: var(--garden);
+    pointer-events: none;
+  }
+  .item.correct .icon { color: var(--garden); }
+  .item.wrong {
+    animation: shake .4s;
+    border-color: var(--alert);
+  }
+  .item.wrong .icon { color: var(--alert); }
   .item.shake { animation: shake .4s; }
   @keyframes shake {
     0%,100% { transform: translateX(0); }
@@ -382,6 +385,12 @@
     letter-spacing: 1px;
     color: rgba(0,0,0,.5);
     text-align: center;
+  }
+  #cultIntro.revealed {
+    color: var(--rose);
+    font-weight: bold;
+    letter-spacing: .3px;
+    animation: revealShake .5s;
   }
 
   /* ===== ДОСЬЕ ЭШТОНА ===== */
@@ -416,31 +425,8 @@
     margin-top: 6px;
   }
   .bio { flex: 1; font-family: 'Special Elite', monospace; font-size: 13.5px; line-height: 1.7; }
-  .blank {
-    display: inline-block;
-    min-width: 70px;
-    border-bottom: 1px solid var(--rose);
-    color: var(--rose);
-    font-family: 'Caveat', cursive;
-    font-size: 18px;
-    text-align: center;
-    cursor: pointer;
-    padding: 0 4px;
-  }
-  .blank.filled { color: var(--garden); border-color: var(--garden); cursor: default; }
 
-  .key-zone {
-    margin-top: 18px;
-    text-align: center;
-  }
-  .key {
-    display: inline-block;
-    cursor: pointer;
-    transition: transform .3s, filter .3s;
-  }
-  .key:hover { transform: rotate(-12deg) scale(1.1); }
-  .key.locked { filter: grayscale(1) brightness(.5); cursor: not-allowed; }
-   /* ===== ПРОПУСКИ В ДЕЛЕ ===== */
+  /* ===== ПРОПУСКИ В ДЕЛЕ ===== */
   .blank {
     position: relative;
     border-bottom: 1px dashed var(--rose);
@@ -516,7 +502,6 @@
     background: var(--rose);
     color: var(--paper);
   }
-    /* ===== ПОДМЕНА ПОДПИСИ В АРХИВЕ ===== */
   .item .item-text {
     display: inline-block;
     transition: color .15s, transform .15s;
@@ -543,76 +528,31 @@
     color: var(--alert);
     text-shadow: 0 0 8px rgba(139,0,0,.6);
   }
-  /* ===== КОМНАТА ===== */
-  #layer4 {
-    background: #000;
-    cursor: none;
-  }
-  .room {
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(circle 130px at var(--x, 50%) var(--y, 50%), rgba(255,240,200,.12) 0%, rgba(0,0,0,.96) 70%),
-      #050403;
-  }
-  .room-item {
-    position: absolute;
-    cursor: pointer;
-    font-family: 'Special Elite', monospace;
-    font-size: 14px;
-    letter-spacing: 1px;
-    color: rgba(212,197,169,.35);
-    border-bottom: 1px dashed rgba(212,197,169,.2);
-    padding: 2px 4px;
-    transition: color .2s, text-shadow .2s;
-  }
-  .room-item:hover {
-    color: var(--paper);
-    text-shadow: 0 0 10px rgba(255,200,100,.6);
-  }
-  .room-hint {
-    position: absolute; bottom: 20px; left: 0; right: 0;
-    text-align: center;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: rgba(255,255,255,.25);
-    pointer-events: none;
-  }
-  /* ===== БЕЗДЕЙСТВИЕ В КОМНАТЕ ===== */
-  #idle-room-text {
-    position: fixed;
-    bottom: 70px;
-    left: 0; right: 0;
-    text-align: center;
-    font-family: 'Caveat', cursive;
-    font-size: 26px;
-    color: var(--rose);
-    opacity: 0;
-    transition: opacity 1.5s ease;
-    pointer-events: none;
-    z-index: 80;
-    text-shadow: 0 0 12px rgba(107,31,42,.6);
-  }
-  #idle-room-text.show { opacity: 1; }
-  #idle-room-text.warn { color: var(--alert); font-size: 30px; }
 
-  /* дрожание комнаты после долгого бездействия */
-  .room.idle-shake {
-    animation: idleShake 0.15s steps(2) infinite;
+  .key-zone {
+    margin-top: 18px;
+    text-align: center;
+  }
+  .key {
+    display: inline-block;
+    cursor: pointer;
+    transition: transform .3s, filter .3s;
+  }
+  .key:hover { transform: rotate(-12deg) scale(1.1); }
+  .key.locked { filter: grayscale(1) brightness(.5); cursor: not-allowed; }
+
+  /* ===== КОМНАТА С ФОНАРИКОМ ===== */
+  #darkRoom.idle-shake {
+    animation: idleShake .12s steps(2) infinite;
   }
   @keyframes idleShake {
     0%   { transform: translate(0); filter: none; }
     50%  { transform: translate(-1px, 1px); filter: hue-rotate(-10deg); }
     100% { transform: translate(1px, -1px); filter: none; }
   }
+  #roomSay.show { opacity: 1; }
+  #redArrow.show { opacity: 1; }
 
-  /* красная вспышка комнаты */
-  .room.red-flash {
-    animation: redFlash 0.4s steps(2) 3;
-  }
-  @keyframes redFlash {
-    0%,100% { background-color: transparent; }
-    50% { background-color: rgba(139,0,0,.35); }
-  }
   /* ===== ФИНАЛ ===== */
   .final {
     text-align: center;
@@ -717,6 +657,19 @@
     50% { opacity: .35; }
   }
 
+  /* ===== СКРИМЕР С СИЛУЭТОМ ===== */
+  #silhouetteScream {
+    position: fixed; inset: 0; z-index: 99999;
+    background: #000;
+    display: none; align-items: center; justify-content: center;
+  }
+  #silhouetteScream.on { display: flex; }
+  #silhouetteScream img {
+    width: 70vw; max-width: 700px;
+    filter: contrast(1.6) brightness(.9);
+    animation: scream .12s steps(2) infinite;
+  }
+
   /* ===== MUTE ===== */
   #mute {
     position: fixed;
@@ -756,11 +709,11 @@
   @media (max-width: 640px) {
     .paper, .clipping { padding: 26px 20px; }
     .columns { column-count: 1; }
-    .roses { grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 10px; }
     .dossier { flex-direction: column; align-items: center; }
     .headline { font-size: 20px; }
     .archive { grid-template-columns: 1fr; }
   }
+
   /* ===== КРОВАВЫЙ ЭКРАН ===== */
   #layer5b.bloody {
     background: #8b0000 !important;
@@ -818,7 +771,8 @@
     color: rgba(26,21,18,.3);
     letter-spacing: 4px;
   }
-       /* ===== ФОН SKY.PNG В ЛОВУШКЕ ===== */
+
+  /* ===== ФОН SKY.PNG В ЛОВУШКЕ ===== */
   #trapSky {
     position: absolute;
     inset: 0;
@@ -831,20 +785,11 @@
     z-index: 1;
     pointer-events: none;
   }
-  #trapSky.show {
-    opacity: 0.6;
-  }
-    /* ===== ХОРОШАЯ КОНЦОВКА ===== */
-  #layer5c.active {
-    background: #f0ebe0 !important;
-  }
-  #goodEnding {
-    background: #f0ebe0;
-  }
-  #goodScroll {
-    transform: translateY(100vh);
-    opacity: 0;
-  }
+  #trapSky.show { opacity: 0.6; }
+
+  /* ===== ХОРОШАЯ КОНЦОВКА ===== */
+  #layer5c.active { background: #f0ebe0 !important; }
+  #goodEnding { background: #f0ebe0; }
   #goodScroll {
     transform: translateY(100vh);
     opacity: 0;
@@ -857,6 +802,7 @@
     10% { opacity: 1; }
     100% { transform: translateY(-100%); opacity: 1; }
   }
+
   /* ===== КОНФЕТТИ В ТИТРАХ ===== */
   .confetti {
     position: absolute;
@@ -865,6 +811,7 @@
     z-index: 5;
     opacity: 0.9;
   }
+
   /* ===== ПРЕЛОАДЕР С РОЗОЙ ===== */
   #preloader {
     position: fixed;
@@ -886,7 +833,6 @@
     0%, 100% { opacity: 0.5; transform: scale(0.98); }
     50%      { opacity: 1;   transform: scale(1.02); }
   }
-
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -924,15 +870,14 @@
     <div class="hint">пароль — то, чем подписался автор письма</div>
   </div>
 </div>
-  <!-- ================= СЛОЙ 0b — ДЕТСКОЕ ПИСЬМО ================= -->
+
+<!-- ================= СЛОЙ 0b — ДЕТСКОЕ ПИСЬМО ================= -->
 <div class="layer" id="layer0b">
   <div class="paper" style="background:#e8dcc0;">
     <div class="headline" style="font-size:20px;border-bottom:2px solid var(--ink);padding-bottom:6px;">день поездки</div>
     <div style="font-family:'Caveat',cursive;font-size:20px;line-height:1.9;margin-top:14px;">
-      <p>Родители решили отправить меня к дедушке с бабушкой. Я раньше не был с ними знаком, но они очень добрые и дом у них такой крутой! А еще у них <b>огромный сад</b> с розами.</p>
-      <p>Правда по этой же причине здесь очень много дел. Я не представляю как они каждый день управляются с делами по дому и в саду! но я очень стараюсь им помочь.</p>
-      <p>А еще они знают много интересных историй, постараюсь запомнить все, чтобы потом все-все рассказать.</p>
-      <p>Мне тут нравится, хотя хотел бы уже скорее домой... без друзей и Эми тут очень скучно.</p>
+      <p>Одному мне так везет. Сиблинги лето нормально проводят, а я в какой-то глуши с бабушкой и дедушкой. Круто, что я теперь их знаю, но я так ждал каникул не ради того, чтобы таскать мешки с удобрениями и ухаживать за кустами роз. Но с другой стороны, что-то в этом есть, никогда не видел их такими яркими!.. За следующими разговорами за вечерним чаем спрошу для мамы, почему они такие.</p>
+      <p>Эх... Хотел бы я быть на месте Эми и смотреть мультики дома.</p>
       <p style="text-align:right;">Мари</p>
     </div>
     <div style="text-align:right;margin-top:16px;">
@@ -944,70 +889,70 @@
     <div class="note" style="margin-top:10px;text-align:right;">нажми на рисунок</div>
   </div>
 </div>
+
 <!-- ================= СЛОЙ 1b — ПИСЬМО МАТЕРИ ================= -->
 <div class="layer" id="layer1b">
   <div class="paper" style="background:#e0d4b8;">
     <div class="headline" style="font-size:18px;border-bottom:1px solid var(--ink);padding-bottom:6px;">ПИСЬМО · НЕ ОТПРАВЛЕНО</div>
     <div style="font-family:'Special Elite',monospace;font-size:13px;line-height:1.8;margin-top:14px;">
-      <p>Уважаемые господа Розенберги,</p>
-      <p>Я, Долорес Бошар, согласна на ваши условия. Я понимаю, это звучит чудовищно, но у меня нет выбора. Эмили должна учиться.</p>
-      <p>Прошу вас: <b>скажите ему, что вы его дедушка и бабушка</b>. Так он не будет задавать вопросов. Я не хочу, чтобы он знал правду.</p>
-      <p>Отныне он ваш. <span class="redacted" id="motherRedacted">████████</span></p>
+      <p>Уважаемые Розенберги,</p>
+      <p>Я, Долорес Бошар, принимаю ваши условия. Это чудовищно, но у меня нет выбора, надеюсь вы позаботитесь о нем лучше. Нам очень нужны деньги, прошу, сообщите, когда я смогу получить их.</p>
+      <p>Но... Умоляю, скажите ему, что вы его бабушка с дедушка, я не хочу, чтобы он знал правду о нашем договоре.</p>
+      <p>Отныне он ваш <span class="redacted" id="motherRedacted">████████</span></p>
     </div>
     <div class="note" style="margin-top:18px;">нажми на зачёркнутое</div>
   </div>
 </div>
-<!-- ================= СЛОЙ 1 — ГАЗЕТА / РОЗЫ ================= -->
+
+<!-- ================= СЛОЙ 1 — ГАЗЕТА / САД ================= -->
 <div class="layer" id="layer1">
   <div class="clipping" id="clipping1">
     <div class="tape"></div>
-    <!-- код: КЛЮЧ ОТ ПОДВАЛА -->
     <div class="headline">САДОВНИКИ ИЗ ПРИГОРОДА:<br>«ТИХАЯ ПАРА, ТИХИЙ РАЙ»</div>
     <div class="subhead">Канада · выпуск от 14 сентября · стр. 3</div>
     <div class="columns">
-      <p class="dropcap">Розенберги не славились особо примечательной жизнью в этих краях и казались просто милой парой, которая выбрала спокойную жизнь в своём маленьком Раю. Жили они вдали, практически в поле, в своём маленьком доме, окружённом поразительно яркими и пышными розами.</p>
-      <p>Не мудрено — были они садовниками. В их руках и обыкновенная ромашка станет шедевром. Соседи отзываются о паре тепло, хотя <span class="redacted">████████</span> и <span class="redacted">█████</span>.</p>
-      <p>«Они всегда угощали нас вареньем из лепестков», — говорит <span class="redacted">█████████</span>. — «Правда, после той осени мы перестали к ним заходить».</p>
-      <p>Редакция напоминает: если вы располагаете сведениями о <span class="redacted">████████████</span>, сообщите в полицию.</p>
+      <p class="dropcap">Розенберги вели тихую жизнь в своём крохотном, но очень уютном домишке. Все те люди, жившие поблизости, отзывались о них тепло, отмечая их отзывчивость и бытовую мудрость. Вот например даже обыкновенная ромашка на их территории становилась произведением искусства. Но они никогда не раскрывали секретов.</p>
     </div>
-    <div class="roses" id="roses"></div>
-    <div class="note" id="roseNote">одна из них не должна быть яркой</div>
+
+    <!-- игровое поле -->
+    <div class="garden" id="garden">
+      <img id="gMari" class="g-item" src="mariwalk.png" alt="Мари">
+      <img id="gBag"  class="g-item draggable" src="bag.png" alt="мешок" draggable="true">
+      <img id="gBush" class="g-item" src="bush.png" alt="куст">
+      <img id="gShovel" class="g-item draggable" src="shovel.png" alt="лопата" draggable="true">
+    </div>
+
+    <div class="note" id="gardenHint">возьми удобрение</div>
   </div>
 </div>
 
-<!-- ================= СЛОЙ 2 — АРХИВ КУЛЬТА ================= -->
+<!-- ================= СЛОЙ 2 — КУЛЬТ РОЗЫ ================= -->
 <div class="layer" id="layer2">
   <div class="paper">
-    <div class="headline" style="font-size:20px;border-bottom:1px solid var(--ink);padding-bottom:8px;">САДОВЫЙ КУЛЬТ · ОПИСЬ ПРЕДМЕТОВ</div>
-    <p style="font-size:12.5px;line-height:1.7;margin-top:10px;">Для правильно соблюдённого жертвоприношения необходимо соблюсти порядок. Предметы пронумерованы в описи, но номера стёрлись. Восстанови последовательность ритуала.</p>
- <div class="archive" id="archive">
-      <div class="item" data-order="1"
-           data-innocent="Секрет"
-           data-terrible="SUB ROSA">
-        <span class="icon">I</span>
-        <span class="item-text">Секрет</span>
+    <div class="headline" style="font-size:20px;border-bottom:1px solid var(--ink);padding-bottom:8px;">КУЛЬТ РОЗЫ</div>
+    <p id="cultIntro" style="font-size:12.5px;line-height:1.7;margin-top:10px;">
+      для правильного ухода за цветами, необходимо все сделать в правильной последовательности
+    </p>
+    <div class="archive" id="archive">
+      <div class="item" data-order="4" data-innocent="Обязательно попросить близких помочь Вам, ведь вместе веселее" data-terrible="НАЙТИ НЕВИННУЮ ДУШУ">
+        <span class="icon">?</span>
+        <span class="item-text">Обязательно попросить близких помочь Вам, ведь вместе веселее</span>
       </div>
-      <div class="item" data-order="2"
-           data-innocent="Игра в прятки"
-           data-terrible="ТЕЛЕСНОЕ ИСПЫТАНИЕ">
-        <span class="icon">II</span>
-        <span class="item-text">Игра в прятки</span>
+      <div class="item" data-order="2" data-innocent="Подготовить правильное удобрение" data-terrible="ЗАСТАВИТЬ ПРОЙТИ ЕЁ ЧЕРЕЗ ТЕЛЕСНЫЕ ИСПЫТАНИЯ, А ПОСЛЕ ПОДГОТОВИТЬ ЕЁ К ЖЕРТВОПРИНОШЕНИЮ">
+        <span class="icon">?</span>
+        <span class="item-text">Подготовить правильное удобрение</span>
       </div>
-      <div class="item" data-order="3"
-           data-innocent="Посадка цветов"
-           data-terrible="ЖЕРТВОПРИНОШЕНИЕ">
-        <span class="icon">III</span>
-        <span class="item-text">Посадка цветов</span>
+      <div class="item" data-order="3" data-innocent="Выкопать аккуратную яму не повредив корни" data-terrible="ВЫКОПАТЬ ЯМУ ПОД КУСТАМИ РОЗ, НЕ ПОВРЕДИВ ИХ КОРНИ">
+        <span class="icon">?</span>
+        <span class="item-text">Выкопать аккуратную яму не повредив корни</span>
       </div>
-      <div class="item" data-order="4"
-           data-innocent="ночь"
-           data-terrible="КРОВАВАЯ ЛУНА">
-        <span class="icon">IV</span>
-        <span class="item-text">ночь</span>
+      <div class="item" data-order="1" data-innocent="Держать все в тайне секреты садоводства" data-terrible="ДЕРЖАТЬ В ТАЙНЕ ЗАМЫСЕЛ. В ПРОТИВНОМ СЛУЧАЕ, РИТУАЛ НЕ БУДЕТ СЧИТАТЬСЯ СОВЕРШЕННЫМ, ДАЖЕ ЕСЛИ РОЗЫ ПОДАЛИ ЗНАК ГОТОВНОСТИ БОГА ДАРОВАТЬ СИЛУ">
+        <span class="icon">?</span>
+        <span class="item-text">Держать все в тайне секреты садоводства</span>
       </div>
     </div>
-    <div class="order-hint" id="orderHint">нажми на каждый предмет. </div>
-    </div>
+    <div class="order-hint" id="orderHint">нажми на карточки в правильном порядке</div>
+  </div>
 </div>
 
 <!-- ================= СЛОЙ 3 — ДОСЬЕ ЭШТОНА ================= -->
@@ -1015,19 +960,19 @@
   <div class="paper">
     <div class="headline" style="font-size:19px;border-bottom:1px solid var(--ink);padding-bottom:8px;">ДЕЛО №□ · ЭШТОН РЕДФОРД</div>
     <div class="dossier">
-<div class="polaroid" style="background:#000;padding:8px 8px 30px;">
+      <div class="polaroid" style="background:#000;padding:8px 8px 30px;">
         <img src="mari.png" alt=""
              style="width:100%;aspect-ratio:1;object-fit:contain;background:#000;filter:grayscale(.3) contrast(1.1) brightness(.9);display:block;">
         <div class="caption" style="color:#d4c5a9;">он не помнит</div>
       </div>
-       <div class="bio">
+      <div class="bio">
         <p style="font-size:11px;letter-spacing:1px;opacity:.6;margin-bottom:10px;">ФРАГМЕНТ ДЕЛА · ЧАСТЬ СЛОВ УТРАЧЕНА ПРИ ПЕРЕВОЗКЕ</p>
         <p>Мальчик передан под опеку семьи <span class="blank" data-answer="розенберг" data-hint="фамилия из газеты" data-options="Розенберг|Редфорд|Эштон">______</span>, проживающей в доме посреди <span class="blank" data-answer="поля" data-hint="место, где росли розы" data-options="поля|города|леса">______</span>.</p>
         <p>При обыске в его руках был найден <span class="blank" data-answer="ключ" data-hint="предмет, который он хранит до сих пор" data-options="ключ|мешок|нож">______</span> от запертой комнаты. Содержимое комнаты описано в отдельном протоколе.</p>
         <p>Психиатр отмечает: при попытках приблизиться к правде пациент испытывает невыносимую физическую боль.</p>
         <p style="font-size:11px;opacity:.6;margin-top:10px;">нажми на пропуск — появятся слова, которые ты уже видел</p>
       </div>
-      </div>
+    </div>
     <div class="key-zone">
       <img id="key" class="key locked" src="key.png" alt="ключ"
            style="width:80px;cursor:not-allowed;filter:grayscale(1) brightness(.5);transition:filter .4s, transform .3s;">
@@ -1036,77 +981,99 @@
   </div>
 </div>
 
-<!-- ================= СЛОЙ 4 — КОМНАТА ================= -->
+<!-- ================= СЛОЙ 4 — КОМНАТА С ФОНАРИКОМ ================= -->
 <div class="layer" id="layer4">
-  <div class="room" id="room">
-    <div class="room-item" style="top:18%;left:12%;" data-correct="0">ведро</div>
-    <div class="room-item" style="top:62%;left:22%;" data-correct="0">банки</div>
-    <div class="room-item" style="top:30%;left:70%;" data-correct="0">инструменты</div>
-    <div class="room-item" style="top:70%;left:68%;" data-correct="1">мешок</div>
-    <div class="room-item" style="top:45%;left:45%;" data-correct="0">стул</div>
-     <img id="skyWindow" src="sky.png" alt=""
-         style="position:absolute;top:6%;right:8%;width:140px;opacity:.25;filter:grayscale(.6) brightness(.6);cursor:pointer;transition:opacity .4s, filter .4s;"
-         onmouseover="this.style.opacity='.6'; this.style.filter='grayscale(.3) brightness(.9)'"
-         onmouseout="this.style.opacity='.25'; this.style.filter='grayscale(.6) brightness(.6)'">
-    <div class="room-hint">найди то, что он перетаскивал</div>
+  <div id="darkRoom" style="position:absolute;inset:0;background:#000;overflow:hidden;cursor:none;">
+    <!-- базовый фон -->
+    <img id="roomBg" src="room.png" alt=""
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+
+    <!-- слой затемнения с прорезью фонарика -->
+    <div id="flashlightMask"
+         style="position:absolute;inset:0;z-index:2;pointer-events:none;
+                background:radial-gradient(circle 160px at var(--rx,50%) var(--ry,50%),
+                rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.96) 75%, #000 100%);">
+    </div>
+
+    <!-- красная стрелка-подсказка -->
+    <img id="redArrow" src="red.png" alt=""
+         style="position:absolute;top:42%;left:55%;width:70px;z-index:3;
+                pointer-events:none;opacity:0;transition:opacity .6s;
+                filter:drop-shadow(0 0 8px rgba(139,0,0,.8));">
+
+    <!-- контейнер для кликабельных точек -->
+    <div id="roomPoints" style="position:absolute;inset:0;z-index:4;"></div>
+
+    <!-- реплики / подложка -->
+    <div id="roomSay"
+         style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);
+                max-width:520px;width:90%;padding:14px 20px;
+                background:rgba(13,11,10,.85);border:1px solid var(--rose);
+                font-family:'Special Elite',monospace;font-size:14px;line-height:1.7;
+                color:var(--paper);opacity:0;transition:opacity .5s;z-index:10;
+                text-align:center;pointer-events:none;">
+    </div>
+
+    <!-- дверь -->
+    <div id="escapeDoor"
+         style="position:absolute;top:35%;left:50%;transform:translateX(-50%) scale(.1);
+                width:120px;height:200px;background:#1a0f0a;border:2px solid #3d1f18;
+                opacity:0;transition:transform .6s ease, opacity .6s;z-index:6;cursor:pointer;
+                box-shadow:0 0 30px rgba(139,0,0,.6);">
+    </div>
+
+    <div class="room-hint" id="roomHint" style="z-index:5;opacity:0;"></div>
   </div>
 </div>
 
 <!-- ================= СЛОЙ 5 — ФИНАЛ ================= -->
-  <div class="layer" id="layer5">
+<div class="layer" id="layer5">
   <div class="paper final">
-    <h2>Теперь ты знаешь правду.</h2>
-<div style="font-family:'Special Elite',monospace;font-size:12px;line-height:1.7;text-align:left;margin:20px 0;border-top:1px solid var(--rose);border-bottom:1px solid var(--rose);padding:14px 0;">
-      <p><b>ЧТО СТАЛО С СЕМЬЁЙ:</b></p>
-      <p><b>Долорес Бошар</b> лишена родительских прав. <b>Бернар Бошар</b> ушёл из семьи. <b>Эмили</b> окончила колледж — за счёт тех денег. С братом она больше не виделась.</p>
-      <p>Двое младших братьев выросли в приёмных семьях. Им не сказали, что у них был старший брат.</p>
-      <p><b>Мари Бошар</b> был отдан под опеку социальных работников и стал <b>Эштоном Редфордом</b>.</p>
+    <h2>что стало с семьёй?</h2>
+
+    <div style="font-family:'Special Elite',monospace;font-size:12px;line-height:1.7;text-align:left;margin:20px 0;border-top:1px solid var(--rose);border-bottom:1px solid var(--rose);padding:14px 0;">
+      <p>Долорес была лишена родительских прав и вместе с мужем отправилась в тюрьму</p>
+      <p>Младших братьев распределили по приёмным семьям или отдали под опеку социальных работников. Эмили училась в колледже на деньги, полученные с продажи родного брата.</p>
+      <p>Мари сменили имя, чтобы тот не вспомнил травмирующие события. Отныне его зовут Эштон Редфорд</p>
     </div>
+
     <button class="btn rose" id="keepSecret">СОХРАНИТЬ ТАЙНУ</button>
     <button class="btn" id="tellTruth">РАССКАЗАТЬ ПРАВДУ</button>
     <button class="btn" id="findCode" style="border-color:var(--dim);color:var(--dim);font-size:11px;">ВВЕСТИ КОД</button>
   </div>
 </div>
-<!-- ================= СЛОЙ 5b — БОНУС ================= -->
+
 <!-- ================= СЛОЙ 5b — ЛОВУШКА ================= -->
 <div class="layer" id="layer5b">
   <div id="trapRoom" style="position:absolute;inset:0;background:#000;cursor:none;overflow:hidden;">
-    <!-- фон sky.png -->
     <div id="trapSky"></div>
-    <!-- фонарик -->
     <div id="trapLight" style="position:absolute;inset:0;pointer-events:none;
          background:radial-gradient(circle 140px at var(--tx,50%) var(--ty,50%),
          rgba(255,240,200,.18) 0%, rgba(0,0,0,.96) 70%),#050403;
          z-index:2;"></div>
 
-    <!-- ключ -->
     <img id="trapKey" src="key_dark.png" alt=""
          style="position:absolute;top:60%;left:45%;width:60px;cursor:pointer;
          filter:brightness(.4);transition:filter .4s, transform .4s;z-index:3;">
 
-    <!-- дверь -->
     <div id="trapDoor" style="position:absolute;top:30%;left:50%;transform:translateX(-50%) scale(.1);
          width:120px;height:200px;background:#1a0f0a;border:2px solid #3d1f18;
          opacity:0;transition:transform 2s ease, opacity 1s ease;z-index:4;cursor:pointer;">
     </div>
 
-    <!-- хиты -->
     <div id="trapHits" style="position:absolute;inset:0;z-index:5;display:none;"></div>
 
-    <!-- текст -->
     <div id="trapText" style="position:absolute;bottom:80px;left:0;right:0;text-align:center;
          font-family:'Special Elite',monospace;font-size:15px;line-height:1.9;
          color:#d4c5a9;opacity:0;transition:opacity 1.5s;z-index:10;padding:0 24px;">
     </div>
 
-    <!-- надпись БЕГИ -->
     <div id="runText" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;
          font-family:'IM Fell English',serif;font-size:20vw;color:#8b0000;
          text-shadow:0 0 60px #ff0000;z-index:20;pointer-events:none;">
       БЕГИ
     </div>
 
-    <!-- выбор -->
     <div id="trapChoice" style="position:absolute;inset:0;display:none;flex-direction:column;
          align-items:center;justify-content:center;gap:20px;z-index:30;">
       <div style="font-family:'Special Elite',monospace;font-size:14px;color:#d4c5a9;text-align:center;max-width:400px;">
@@ -1114,8 +1081,8 @@
       </div>
       <button class="btn rose" id="giveKey" style="font-size:14px;">ОТДАТЬ КЛЮЧ</button>
       <button class="btn" id="keepKey" style="font-size:14px;">НЕ ОТДАВАТЬ</button>
-       </div>
-      <!-- газета -->
+    </div>
+
     <div id="trapNewspaper">
       <div class="np-head">ЖЕНЩИНА ПРОДАЛА СЫНА КУЛЬТИСТАМ</div>
       <div class="np-text" id="npText">
@@ -1125,19 +1092,19 @@
         <p>Мать ребёнка от комментариев отказалась.</p>
       </div>
     </div>
-    </div>
   </div>
-  <!-- ================= СЛОЙ 5c — ХОРОШАЯ КОНЦОВКА ================= -->
+</div>
+
+<!-- ================= СЛОЙ 5c — ХОРОШАЯ КОНЦОВКА ================= -->
 <div class="layer" id="layer5c" style="background:#f0ebe0;">
   <div id="goodEnding" style="position:absolute;inset:0;overflow:hidden;">
-     <!-- конфетти -->
     <img class="confetti" src="confetti.gif" alt="" style="top:5%;left:5%;">
     <img class="confetti" src="confetti.gif" alt="" style="top:10%;right:8%;">
     <img class="confetti" src="confetti.gif" alt="" style="bottom:15%;left:10%;">
     <img class="confetti" src="confetti.gif" alt="" style="bottom:8%;right:12%;">
     <img class="confetti" src="confetti.gif" alt="" style="top:45%;left:2%;">
     <img class="confetti" src="confetti.gif" alt="" style="top:55%;right:3%;">
-<div id="goodScroll" style="position:absolute;left:0;right:0;padding:40px 30px;text-align:center;font-family:'Special Elite',monospace;font-size:16px;line-height:2;color:#1a1512;">
+    <div id="goodScroll" style="position:absolute;left:0;right:0;padding:40px 30px;text-align:center;font-family:'Special Elite',monospace;font-size:16px;line-height:2;color:#1a1512;">
       <p style="font-size:24px;color:#6b1f2a;margin-bottom:30px;">ХОРОШАЯ КОНЦОВКА</p>
       <p>Да. Неплохая была история.</p>
       <p>Эштону стало так плевать, что он наконец-то сосредоточился на настоящем.</p>
@@ -1149,11 +1116,9 @@
       <p>Я надеюсь, вы не станете проходить на плохие концовки — всё-таки там страшно и не круто.</p>
       <p>Ладно, всем спасибо. Чмоки-чмоки.</p>
       <p style="margin-top:30px;font-family:'Caveat',cursive;font-size:22px;color:#6b1f2a;">Обязательно поделитесь вашим прохождением.</p>
-    <div style="margin-top:60px;">
+      <div style="margin-top:60px;">
         <img src="ashton.png" alt="Эштон" style="max-width:280px;width:100%;display:block;margin:0 auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.15));">
       </div>
-
-      <!-- ===== ДОБАВЛЕННЫЕ КАРТИНКИ В КОНЦЕ ТИТРОВ ===== -->
       <div style="margin-top:50px;">
         <img src="yippie.gif" alt="" style="max-width:280px;width:100%;display:block;margin:0 auto 30px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.15));">
         <img src="rich.png" alt="" style="max-width:280px;width:100%;display:block;margin:0 auto 30px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.15));">
@@ -1162,13 +1127,12 @@
           да-да, вот такой концовки вы добились, все классно и отлично
         </p>
       </div>
-      <!-- ===== КОНЕЦ ДОБАВЛЕННЫХ КАРТИНОК ===== -->
-
       <p style="margin-top:40px;font-size:11px;opacity:.5;">sub rosa · хорошая концовка</p>
     </div>
   </div>
 </div>
-  <!-- ================= МОДАЛКА ВВОДА КОДА ================= -->
+
+<!-- ================= МОДАЛКА ВВОДА КОДА ================= -->
 <div id="codeModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99990;align-items:center;justify-content:center;">
   <div style="background:#0d0b0a;border:1px solid #6b1f2a;padding:28px;max-width:360px;width:90%;text-align:center;">
     <div style="font-family:'Special Elite',monospace;color:#d4c5a9;font-size:13px;letter-spacing:1px;margin-bottom:16px;">ВВЕДИ КОД</div>
@@ -1180,34 +1144,36 @@
     </div>
   </div>
 </div>
-<!-- ================= СКРИМЕР ================= -->
-  <div id="idle-room-text"></div>
+
+<!-- ================= СКРИМЕРЫ ================= -->
 <div id="screamer">
   <div class="flash"></div>
   <div class="face">X</div>
 </div>
+<div id="silhouetteScream"><img src="silhouette.png" alt=""></div>
 
 <!-- ================= ЗАТУХАНИЕ ================= -->
 <div id="blackout"><span>sub rosa</span></div>
 
-  <!-- ================= АУДИО КОНЦОВОК ================= -->
+<!-- ================= АУДИО КОНЦОВОК ================= -->
 <audio id="endingAudio1" src="digital_pain.mp3" preload="auto"></audio>
 <audio id="endingAudio2" src="digital_pain.mp3" preload="auto"></audio>
 <audio id="goodEndingAudio" src="september.mp3" preload="auto"></audio>
-  
 <script>
 (function () {
   'use strict';
+
   /* ===== ПРЕЛОАДЕР ===== */
-    window.addEventListener('load', function () {
+  window.addEventListener('load', function () {
     setTimeout(function () {
       var pre = document.getElementById('preloader');
       if (pre) pre.classList.add('hide');
       document.body.classList.add('loaded');
     }, 3600);
   });
+
   /* ===== ТРИГГЕР-ВОРНИНГ ===== */
- var twEl = document.getElementById('triggerWarning');
+  var twEl = document.getElementById('triggerWarning');
   var twBtn = document.getElementById('twAccept');
   if (twBtn) {
     twBtn.addEventListener('click', function () {
@@ -1216,14 +1182,13 @@
       try { ensureAudio(); } catch (e) {}
     });
   }
- 
+
   const PASSWORD = 'sub rosa';
   const TOTAL_LAYERS = 6;
 
   const state = {
     layer: 0,
     errors: 0,
-    rosesDone: false,
     archiveStep: 0,
     archiveDone: false,
     blanksFilled: 0,
@@ -1231,9 +1196,10 @@
     roomDone: false,
     muted: false
   };
-  
+
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
+
   /* ---------- прогресс-куклы ---------- */
   const dollsEl = $('#dolls');
   for (let i = 0; i < TOTAL_LAYERS; i++) {
@@ -1243,21 +1209,21 @@
     dollsEl.appendChild(d);
   }
   function updateDolls() {
-var order = { '0b': 0.5, '1b': 1.5, '2b': 2.5, '5b': 5.5, '5c': 5 };
+    var order = { '0b': 0.5, '1b': 1.5, '5b': 5.5, '5c': 5 };
     var cur = order[state.layer] !== undefined ? order[state.layer] : state.layer;
     $$('.doll').forEach(function (d, i) {
       d.classList.toggle('filled', i <= cur);
     });
   }
+
   /* ---------- звук ---------- */
   let audioCtx = null;
   let humOsc = null, humGain = null;
- function ensureAudio() {
+  function ensureAudio() {
     if (audioCtx) return;
     try {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-      // низкий гул (эмбиент)
       humOsc = audioCtx.createOscillator();
       humGain = audioCtx.createGain();
       humOsc.type = 'sine';
@@ -1266,7 +1232,6 @@ var order = { '0b': 0.5, '1b': 1.5, '2b': 2.5, '5b': 5.5, '5c': 5 };
       humOsc.connect(humGain).connect(audioCtx.destination);
       humOsc.start();
 
-      // второй слой — лёгкий шум ветра
       var noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
       var data = noiseBuf.getChannelData(0);
       for (var i = 0; i < data.length; i++) {
@@ -1283,7 +1248,6 @@ var order = { '0b': 0.5, '1b': 1.5, '2b': 2.5, '5b': 5.5, '5c': 5 };
       noise.connect(noiseFilter).connect(noiseGain).connect(audioCtx.destination);
       noise.start();
 
-      // сохраняем для mute
       window._ambientNoiseGain = noiseGain;
     } catch (e) {}
   }
@@ -1306,6 +1270,7 @@ var order = { '0b': 0.5, '1b': 1.5, '2b': 2.5, '5b': 5.5, '5c': 5 };
     if (humGain) humGain.gain.value = state.muted ? 0 : 0.04;
     if (window._ambientNoiseGain) window._ambientNoiseGain.gain.value = state.muted ? 0 : 0.015;
   });
+
   /* ---------- переходы ---------- */
   function goTo(n) {
     if (n === state.layer) return;
@@ -1317,7 +1282,7 @@ var order = { '0b': 0.5, '1b': 1.5, '2b': 2.5, '5b': 5.5, '5c': 5 };
       if (next) next.classList.add('active');
       state.layer = n;
       updateDolls();
-      if (n === 1) buildRoses();
+      if (n === 1) initGarden();
       if (n === '0b') initLayer0b();
       if (n === '1b') initLayer1b();
       if (n === 2) resetArchive();
@@ -1386,69 +1351,215 @@ var order = { '0b': 0.5, '1b': 1.5, '2b': 2.5, '5b': 5.5, '5c': 5 };
     if (e.key === 'Enter') checkPassword();
   });
 
-  /* ---------- розы ---------- */
-  let rosesBuilt = false;
-  function buildRoses() {
-    if (rosesBuilt) return;
-    rosesBuilt = true;
-    const box = document.getElementById('roses');
-    const total = 10;
-    const fadedIndex = 6;
-    for (let i = 0; i < total; i++) {
-      const r = document.createElement('div');
-      r.className = 'rose' + (i === fadedIndex ? ' faded' : '');
-      r.dataset.faded = (i === fadedIndex) ? '1' : '0';
-      r.addEventListener('click', function () {
-        if (this.dataset.faded === '1') {
-          beep(523, 0.15, 'sine', 0.06);
-          state.rosesDone = true;
-          goTo('1b');
-        } else {
-          this.classList.add('wrong');
-          glitch(document.getElementById('clipping1'));
-          state.errors++;
-          beep(100, 0.2, 'square', 0.08);
-          if (state.errors >= 3) { screamer(); state.errors = 0; }
-          const self = this;
-          setTimeout(function () { self.classList.remove('wrong'); }, 600);
-        }
-      });
-      box.appendChild(r);
-    }
+  /* ---------- детское письмо ---------- */
+  function initLayer0b() {
+    var d = document.getElementById('childDrawing');
+    if (!d || d.dataset.bound) return;
+    d.dataset.bound = '1';
+    d.addEventListener('click', function () {
+      this.src = 'house_dark.png';
+      glitch(document.querySelector('#layer0b .paper'));
+      beep(70, 0.5, 'sawtooth', 0.12);
+      setTimeout(function () { goTo(1); }, 1400);
+    });
   }
 
-  /* ---------- архив ---------- */
+  /* ---------- письмо матери ---------- */
+  function initLayer1b() {
+    var r = document.getElementById('motherRedacted');
+    if (!r || r.dataset.bound) return;
+    r.dataset.bound = '1';
+    r.addEventListener('click', function () {
+      if (this.classList.contains('revealed')) return;
+      this.textContent = 'прости, Мари.... Я вернусь и заберу тебя, как только мы оплатим учёбу Эмили';
+      this.classList.add('revealed');
+      glitch(document.querySelector('#layer1b .paper'));
+      beep(70, 0.4, 'sawtooth', 0.1);
+      setTimeout(function () { goTo(2); }, 1600);
+    });
+  }
+    /* ---------- САД / ПЕРЕТАСКИВАНИЕ ---------- */
+  let gardenInited = false;
+
+  function initGarden() {
+    if (gardenInited) return;
+    gardenInited = true;
+
+    const bag    = document.getElementById('gBag');
+    const shovel = document.getElementById('gShovel');
+    const mari   = document.getElementById('gMari');
+    const bush   = document.getElementById('gBush');
+    const garden = document.getElementById('garden');
+    const hint   = document.getElementById('gardenHint');
+
+    const IMG_BUSH_PIT = 'pit.png';
+
+    let step = 0;        // 0 старт, 1 мешок у Мари, 2 выкопали, 3 готово
+    let dragging = null;
+
+    function setHint(t) { if (hint) hint.textContent = t; }
+
+    [bag, shovel].forEach(function (el) {
+      el.addEventListener('dragstart', function (e) {
+        dragging = this;
+        this.classList.add('carried');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', this.id);
+      });
+      el.addEventListener('dragend', function () {
+        this.classList.remove('carried');
+        dragging = null;
+        garden.classList.remove('dragover');
+      });
+    });
+
+    function allow(el, on) {
+      if (on) el.classList.add('dragover'); else el.classList.remove('dragover');
+    }
+
+    // --- сброс мешка на Мари ---
+    mari.addEventListener('dragover', function (e) {
+      if (step === 0 && dragging === bag) { e.preventDefault(); allow(mari, true); }
+    });
+    mari.addEventListener('dragleave', function () { allow(mari, false); });
+    mari.addEventListener('drop', function (e) {
+      e.preventDefault();
+      allow(mari, false);
+      if (step !== 0 || dragging !== bag) return;
+      bag.style.left = (parseFloat(mari.style.left || '8') + 6) + '%';
+      bag.style.bottom = '70px';
+      bag.style.height = '50px';
+      step = 1;
+      beep(220, 0.15, 'sine', 0.05);
+      setHint('перетащи к розам');
+    });
+
+    // --- копаем яму / сбрасываем мешок ---
+    bush.addEventListener('dragover', function (e) {
+      if ((step === 1 && dragging === shovel) ||
+          (step === 2 && dragging === bag)) {
+        e.preventDefault();
+        allow(bush, true);
+      }
+    });
+
+    bush.addEventListener('dragleave', function () { allow(bush, false); });
+
+    bush.addEventListener('drop', function (e) {
+      e.preventDefault();
+      allow(bush, false);
+
+      // шаг 1: копаем яму лопатой
+      if (step === 1 && dragging === shovel) {
+        bush.src = IMG_BUSH_PIT;
+        beep(90, 0.3, 'square', 0.07);
+        step = 2;
+        setHint('сбрось туда мешок, не открывая');
+        return;
+      }
+
+      // шаг 2: сбрасываем мешок в яму
+      if (step === 2 && dragging === bag) {
+        bag.style.transition = 'all .6s ease';
+        bag.style.left = (bush.offsetLeft + bush.offsetWidth * 0.4) + 'px';
+        bag.style.bottom = '0px';
+        bag.style.opacity = '0';
+        step = 3;
+        beep(60, 0.6, 'sawtooth', 0.1);
+        setTimeout(function () {
+          glitch(document.getElementById('clipping1'));
+          goTo('1b');
+        }, 1200);
+        return;
+      }
+
+      // защита: мешок к кусту до ямы
+      if (step === 1 && dragging === bag) {
+        glitch(garden);
+        beep(100, 0.2, 'square', 0.07);
+        setHint('сначала выкопай яму');
+      }
+    });
+  }
+
+  /* ---------- КУЛЬТ РОЗЫ ---------- */
   function resetArchive() {
     state.archiveStep = 0;
     state.archiveDone = false;
+
+    var intro = document.getElementById('cultIntro');
+    if (intro) {
+      intro.classList.remove('revealed');
+      intro.textContent = 'для правильного ухода за цветами, необходимо все сделать в правильной последовательности';
+    }
+
+    var hint = document.getElementById('orderHint');
+    if (hint) hint.textContent = 'нажми на карточки в правильном порядке';
+
     $$('#archive .item').forEach(function (it) {
-      it.classList.remove('done', 'revealed');
+      it.classList.remove('done', 'revealed', 'correct', 'wrong');
       var txt = it.querySelector('.item-text');
       if (txt) txt.textContent = it.dataset.innocent;
+      var ic = it.querySelector('.icon');
+      if (ic) { ic.textContent = '?'; ic.style.color = ''; }
     });
   }
 
   $$('#archive .item').forEach(function (item) {
     item.addEventListener('click', function () {
-      if (this.classList.contains('done')) return;
+      if (state.archiveDone) return;
+      if (this.classList.contains('correct')) return;
 
-      // мгновенная подмена подписи
-      var txt = this.querySelector('.item-text');
-      if (txt) txt.textContent = this.dataset.terrible;
-      this.classList.add('revealed', 'done');
-      this.dataset.order = this.dataset.order; // no-op, чтобы не потерять
+      var clickedOrder = parseInt(this.dataset.order, 10);
+      var needed = state.archiveStep + 1;
 
-      beep(80, 0.25, 'sawtooth', 0.08);
-      state.archiveStep++;
+      if (clickedOrder === needed) {
+        this.classList.add('correct');
+        beep(440 + needed * 60, 0.12, 'sine', 0.05);
+        state.archiveStep++;
 
-      if (state.archiveStep >= 4) {
-        state.archiveDone = true;
-  setTimeout(function () { goTo(3); }, 900);
+        var ic = this.querySelector('.icon');
+        if (ic) ic.textContent = needed;
+
+        if (state.archiveStep >= 4) {
+          state.archiveDone = true;
+          setTimeout(finishArchive, 500);
+        }
+      } else {
+        var self = this;
+        this.classList.add('wrong');
+        glitch(document.querySelector('#layer2 .paper'));
+        beep(100, 0.2, 'square', 0.08);
+        state.errors++;
+        if (state.errors >= 3) { screamer(); state.errors = 0; }
+        setTimeout(function () { self.classList.remove('wrong'); }, 450);
       }
     });
   });
 
-  /* ---------- досье ---------- */
+  function finishArchive() {
+    $$('#archive .item').forEach(function (it) {
+      var txt = it.querySelector('.item-text');
+      if (txt) txt.textContent = it.dataset.terrible;
+      it.classList.add('revealed');
+      var ic = it.querySelector('.icon');
+      if (ic) { ic.textContent = '✕'; ic.style.color = 'var(--alert)'; }
+    });
+
+    var intro = document.getElementById('cultIntro');
+    if (intro) {
+      intro.textContent = 'ЖЕРТВОПРИНОШЕНИЕ ГОСПОДУ БОГУ КУЛЬТОМ РОЗЫ ДОЛЖЕН БЫТЬ СОВЕРШЕН ВЕРНО, БЕЗ ЕДИНОЙ ОШИБКИ';
+      intro.classList.add('revealed');
+    }
+
+    var hint = document.getElementById('orderHint');
+    if (hint) hint.textContent = 'порядок восстановлен';
+
+    beep(60, 0.6, 'sawtooth', 0.12);
+    setTimeout(function () { goTo(3); }, 1600);
+  }
+
+  /* ---------- ДОСЬЕ ---------- */
   function closeAllOptions() {
     $$('.blank-options').forEach(function (o) { o.remove(); });
   }
@@ -1497,7 +1608,8 @@ var order = { '0b': 0.5, '1b': 1.5, '2b': 2.5, '5b': 5.5, '5c': 5 };
   document.addEventListener('click', function () {
     closeAllOptions();
   });
- function unlockKey() {
+
+  function unlockKey() {
     const k = document.getElementById('key');
     k.classList.remove('locked');
     k.style.filter = 'none';
@@ -1515,98 +1627,175 @@ var order = { '0b': 0.5, '1b': 1.5, '2b': 2.5, '5b': 5.5, '5c': 5 };
     beep(220, 0.3, 'sine', 0.06);
     goTo(4);
   });
-
-   /* ---------- комната ---------- */
+    /* ---------- КОМНАТА С ФОНАРИКОМ ---------- */
   let roomInited = false;
-  let roomIdleStage = 0;
-  let roomIdleTimer = null;
-  const roomIdleTexts = ['он тоже не сразу нашёл', 'не заставляй меня ждать'];
 
-  function roomIdleReset() {
-    clearTimeout(roomIdleTimer);
-    var txt = document.getElementById('idle-room-text');
-    if (txt) { txt.classList.remove('show', 'warn'); txt.textContent = ''; }
-    var room = document.getElementById('room');
-    if (room) room.classList.remove('idle-shake', 'red-flash');
-    roomIdleTimer = setTimeout(roomIdleTick, 5000);
-  }
-
-  function roomIdleTick() {
-    if (state.layer !== 4) return;
-    roomIdleStage++;
-    var txt = document.getElementById('idle-room-text');
-    var room = document.getElementById('room');
-    if (roomIdleStage === 1) {
-      beep(1800, 0.08, 'sine', 0.04);
-      setTimeout(function () { beep(1600, 0.08, 'sine', 0.03); }, 600);
-      roomIdleTimer = setTimeout(roomIdleTick, 5000);
-    } else if (roomIdleStage === 2) {
-      if (txt) { txt.textContent = roomIdleTexts[0]; txt.classList.add('show'); }
-      roomIdleTimer = setTimeout(roomIdleTick, 5000);
-    } else if (roomIdleStage === 3) {
-      screamer();
-      if (txt) { txt.textContent = roomIdleTexts[1]; txt.classList.add('show', 'warn'); }
-      roomIdleTimer = setTimeout(roomIdleTick, 5000);
-    } else if (roomIdleStage === 4) {
-      screamer();
-      beep(60, 1.2, 'sawtooth', 0.2);
-      if (room) { room.classList.add('red-flash'); }
-      setTimeout(function () { if (room) room.classList.remove('red-flash'); }, 1500);
-      if (room) room.classList.add('idle-shake');
-      if (txt) { txt.textContent = ''; txt.classList.remove('show', 'warn'); }
-    }
-  }
+  const ROOM_SEQUENCE = [
+    { x: '18%', y: '70%', text: 'инструменты, видимо кладовая' },
+    { x: '72%', y: '62%', text: 'зачем им столько банок?' },
+    { x: '48%', y: '78%', text: 'а вот и сырость... Откуда тут такая лужа' },
+    { x: '55%', y: '48%', text: 'что это там в глубине...?' }
+  ];
 
   function initRoom() {
     if (roomInited) return;
     roomInited = true;
-    const room = document.getElementById('room');
+
+    const room   = document.getElementById('darkRoom');
+    const mask   = document.getElementById('flashlightMask');
+    const arrow  = document.getElementById('redArrow');
+    const say    = document.getElementById('roomSay');
+    const hint   = document.getElementById('roomHint');
+    const points = document.getElementById('roomPoints');
+    const door   = document.getElementById('escapeDoor');
+
+    let inputLocked = true;
+    let finalPhase = false;
+    let doorTimer = null;
+
     room.addEventListener('mousemove', function (e) {
-      room.style.setProperty('--x', e.clientX + 'px');
-      room.style.setProperty('--y', e.clientY + 'px');
-    });
-        $$('.room-item').forEach(function (it) {
-      it.addEventListener('click', function () {
-        roomIdleReset();
-        if (this.dataset.correct === '1') {
-          state.roomDone = true;
-          screamer();
-          setTimeout(function () { goTo(5); }, 1300);
-        } else {
-          glitch(room);
-          beep(90, 0.2, 'square', 0.08);
-          state.errors++;
-          if (state.errors >= 3) { screamer(); state.errors = 0; }
-        }
-      });
+      if (inputLocked) return;
+      const r = room.getBoundingClientRect();
+      const px = ((e.clientX - r.left) / r.width) * 100;
+      const py = ((e.clientY - r.top)  / r.height) * 100;
+      mask.style.setProperty('--rx', px + '%');
+      mask.style.setProperty('--ry', py + '%');
     });
 
-    var sky = document.getElementById('skyWindow');
-    if (sky && !sky.dataset.bound) {
-      sky.dataset.bound = '1';
-      sky.addEventListener('click', function () {
-        screamer();
-        beep(60, 1.5, 'sawtooth', 0.18);
-        glitch(room);
-      });
+    function showSay(text, delay) {
+      setTimeout(function () {
+        say.textContent = text;
+        say.classList.add('show');
+      }, delay || 0);
     }
 
-    roomIdleReset();
+    showSay('все это время они запрещали мне открывать дальнюю комнату и говорили, что там просто скользко. Но я ничего не смог с собой поделать.', 400);
+
+    setTimeout(function () {
+      say.classList.remove('show');
+    }, 4200);
+
+    showSay('днём, я стащил ключ, чтобы сейчас незаметно, одним глазком посмотреть', 4400);
+
+    setTimeout(function () {
+      say.classList.remove('show');
+      inputLocked = false;
+      if (hint) { hint.textContent = 'найди красную стрелку'; hint.style.opacity = '.35'; }
+      placePoint(0);
+    }, 8000);
+
+    function placePoint(idx) {
+      if (idx >= ROOM_SEQUENCE.length) return;
+      const p = ROOM_SEQUENCE[idx];
+
+      arrow.style.left = p.x;
+      arrow.style.top  = p.y;
+      arrow.classList.add('show');
+
+      const point = document.createElement('div');
+      point.style.cssText =
+        'position:absolute;width:44px;height:44px;border-radius:50%;' +
+        'left:' + p.x + ';top:' + p.y + ';transform:translate(-50%,-50%);' +
+        'cursor:pointer;';
+      point.dataset.idx = idx;
+
+      point.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (finalPhase) return;
+
+        beep(220, 0.12, 'sine', 0.05);
+        say.textContent = p.text;
+        say.classList.add('show');
+
+        point.remove();
+        arrow.classList.remove('show');
+
+        if (idx === ROOM_SEQUENCE.length - 1) {
+          startFinale();
+        } else {
+          setTimeout(function () {
+            say.classList.remove('show');
+            placePoint(idx + 1);
+          }, 2600);
+        }
+      });
+
+      points.appendChild(point);
+    }
+
+    function startFinale() {
+      finalPhase = true;
+      inputLocked = true;
+
+      room.classList.add('idle-shake');
+
+      let stepCount = 0;
+      const stepInterval = setInterval(function () {
+        beep(55 + Math.random() * 15, 0.18, 'sine', 0.09);
+        stepCount++;
+        if (stepCount > 20) clearInterval(stepInterval);
+      }, 380);
+
+      setTimeout(function () {
+        room.classList.remove('idle-shake');
+        door.style.opacity = '1';
+        door.style.transform = 'translateX(-50%) scale(1)';
+        say.textContent = 'надо уходить. сейчас.';
+        say.classList.add('show');
+
+        doorTimer = setTimeout(function () {
+          showSilhouetteScream();
+        }, 4000);
+      }, 1600);
+
+      door.addEventListener('click', function () {
+        if (door.dataset.clicked) return;
+        door.dataset.clicked = '1';
+        clearTimeout(doorTimer);
+        clearInterval(stepInterval);
+
+        beep(440, 0.2, 'sine', 0.08);
+        screamer();
+        setTimeout(function () {
+          state.roomDone = true;
+          goTo(5);
+        }, 1200);
+      }, { once: true });
+    }
+
+    function showSilhouetteScream() {
+      let ov = document.getElementById('silhouetteScream');
+      if (!ov) {
+        ov = document.createElement('div');
+        ov.id = 'silhouetteScream';
+        ov.innerHTML = '<img src="silhouette.png" alt="">';
+        document.body.appendChild(ov);
+      }
+      ov.classList.add('on');
+      beep(40, 1.6, 'sawtooth', 0.2);
+      beep(70, 1.2, 'square', 0.12);
+
+      setTimeout(function () {
+        ov.classList.remove('on');
+        door.dataset.clicked = '';
+        say.textContent = 'надо бежать.';
+        say.classList.add('show');
+      }, 1800);
+    }
   }
-  /* ---------- финал ---------- */
+
+  /* ---------- ФИНАЛ ---------- */
   document.getElementById('keepSecret').addEventListener('click', function () {
     const b = document.getElementById('blackout');
     b.classList.add('on');
 
-    // останавливаем эмбиент
     if (humGain) humGain.gain.value = 0;
     if (window._ambientNoiseGain) window._ambientNoiseGain.gain.value = 0;
 
-    // запускаем аудио концовки
     var audio = document.getElementById('endingAudio1');
     if (audio) {
       audio.volume = 0.7;
-    audio.play().catch(function (err) { console.warn('audio play failed:', err); });
+      audio.play().catch(function (err) { console.warn('audio play failed:', err); });
     }
 
     var rosaSpan = b.querySelector('span');
@@ -1626,7 +1815,8 @@ var order = { '0b': 0.5, '1b': 1.5, '2b': 2.5, '5b': 5.5, '5c': 5 };
         b.appendChild(sign);
         setTimeout(function () { sign.style.opacity = '1'; }, 100);
       }, 2500);
-            setTimeout(function () {
+
+      setTimeout(function () {
         var hint = document.createElement('div');
         hint.style.cssText = 'margin-top:40px;font-family:"Special Elite",monospace;font-size:11px;color:#d4c5a9;opacity:0;transition:opacity 2s;letter-spacing:2px;';
         hint.innerHTML = '<span style="color:#6b1f2a;">еэдусфэ нояш</span>';
@@ -1635,19 +1825,18 @@ var order = { '0b': 0.5, '1b': 1.5, '2b': 2.5, '5b': 5.5, '5c': 5 };
       }, 5000);
     }, 2600);
   });
-document.getElementById('tellTruth').addEventListener('click', function () {
+
+  document.getElementById('tellTruth').addEventListener('click', function () {
     const b = document.getElementById('blackout');
     b.classList.add('on');
 
-    // останавливаем эмбиент
     if (humGain) humGain.gain.value = 0;
     if (window._ambientNoiseGain) window._ambientNoiseGain.gain.value = 0;
 
-    // запускаем аудио концовки
     var audio = document.getElementById('endingAudio2');
     if (audio) {
       audio.volume = 0.7;
-audio.play().catch(function (err) { console.warn('audio play failed:', err); });
+      audio.play().catch(function (err) { console.warn('audio play failed:', err); });
     }
 
     var rosaSpan = b.querySelector('span');
@@ -1659,7 +1848,8 @@ audio.play().catch(function (err) { console.warn('audio play failed:', err); });
       info.innerHTML = 'Он узнал правду, от которой ему стало плохо.<br><br>Но он не остановился на этом... Не смирился с этой правдой и начал искать Розенбергов.<br><br><span style="color:#6b1f2a;font-weight:bold;">И это было последнее, что он сделал.</span>';
       b.appendChild(info);
       setTimeout(function () { info.style.opacity = '1'; }, 100);
-       setTimeout(function () {
+
+      setTimeout(function () {
         var hint = document.createElement('div');
         hint.style.cssText = 'margin-top:40px;font-family:"Special Elite",monospace;font-size:11px;color:#d4c5a9;opacity:0;transition:opacity 2s;letter-spacing:2px;';
         hint.innerHTML = '<span style="color:#6b1f2a;">нояш сх тсжегог</span><br><span style="font-size:9px;opacity:.4;letter-spacing:1px;">сдвиг на три</span>';
@@ -1669,7 +1859,7 @@ audio.play().catch(function (err) { console.warn('audio play failed:', err); });
     }, 2600);
   });
 
-  /* ---------- блокировка ухода ---------- */
+  /* ---------- БЛОКИРОВКА УХОДА ---------- */
   window.addEventListener('beforeunload', function (e) {
     var order = { '0b': 0.5, '1b': 1.5, '5b': 5.5 };
     var cur = order[state.layer] !== undefined ? order[state.layer] : state.layer;
@@ -1679,105 +1869,77 @@ audio.play().catch(function (err) { console.warn('audio play failed:', err); });
     }
   });
 
-  /* ---------- инициализация ---------- */
-  /* ---------- детское письмо ---------- */
-   function initLayer0b() {
-    var d = document.getElementById('childDrawing');
-    if (!d || d.dataset.bound) return;
-    d.dataset.bound = '1';
-    d.addEventListener('click', function () {
-      this.src = 'house_dark.png';
-      glitch(document.querySelector('#layer0b .paper'));
-      beep(70, 0.5, 'sawtooth', 0.12);
-      setTimeout(function () { goTo(1); }, 1400);
-    });
-  }
+  /* ---------- КОД ---------- */
+  document.getElementById('findCode').addEventListener('click', function () {
+    var modal = document.getElementById('codeModal');
+    modal.style.display = 'flex';
+    var inp = document.getElementById('codeInput');
+    inp.value = '';
+    setTimeout(function () { inp.focus(); }, 50);
+  });
 
-  /* ---------- письмо матери ---------- */
-  function initLayer1b() {
-    var r = document.getElementById('motherRedacted');
-    if (!r || r.dataset.bound) return;
-    r.dataset.bound = '1';
-    r.addEventListener('click', function () {
-      this.textContent = 'прости, Мари...я обязательно вернусь и заберу тебя, когда смогу оплатить учебу Эмили.';
-      this.style.background = 'transparent';
-      this.style.color = '#6b1f2a';
-      glitch(document.querySelector('#layer1b .paper'));
-      beep(70, 0.4, 'sawtooth', 0.1);
-      setTimeout(function () { goTo(2); }, 1600);
-    });
-  }
-  /* ---------- код ---------- */
-document.getElementById('findCode').addEventListener('click', function () {
-  var modal = document.getElementById('codeModal');
-  modal.style.display = 'flex';
-  var inp = document.getElementById('codeInput');
-  inp.value = '';
-  setTimeout(function () { inp.focus(); }, 50);
-});
+  document.getElementById('codeCancel').addEventListener('click', function () {
+    document.getElementById('codeModal').style.display = 'none';
+  });
 
-document.getElementById('codeCancel').addEventListener('click', function () {
-  document.getElementById('codeModal').style.display = 'none';
-});
+  document.getElementById('codeOk').addEventListener('click', function () {
+    var code = document.getElementById('codeInput').value;
+    document.getElementById('codeModal').style.display = 'none';
+    handleCode(code);
+  });
 
-document.getElementById('codeOk').addEventListener('click', function () {
-  var code = document.getElementById('codeInput').value;
-  document.getElementById('codeModal').style.display = 'none';
-  handleCode(code);
-});
+  document.getElementById('codeInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') document.getElementById('codeOk').click();
+  });
 
-document.getElementById('codeInput').addEventListener('keydown', function (e) {
-  if (e.key === 'Enter') document.getElementById('codeOk').click();
-});
+  function handleCode(code) {
+    code = (code || '').toLowerCase().trim();
 
-function handleCode(code) {
-  code = (code || '').toLowerCase().trim();
+    if (code === 'выбрось ключ') {
+      var l5 = document.getElementById('layer5');
+      var l5c = document.getElementById('layer5c');
+      if (l5) { l5.classList.remove('active'); }
+      if (l5c) { l5c.classList.add('active'); }
+      state.layer = '5c';
+      updateDolls();
 
-  if (code === 'выбрось ключ') {
-    var l5 = document.getElementById('layer5');
-    var l5c = document.getElementById('layer5c');
-    if (l5) { l5.classList.remove('active'); }
-    if (l5c) { l5c.classList.add('active'); }
-    state.layer = '5c';
-    updateDolls();
+      var goodAudio = document.getElementById('goodEndingAudio');
+      if (goodAudio) {
+        goodAudio.volume = 0.7;
+        try { goodAudio.currentTime = 0; } catch (e) {}
+        goodAudio.play().catch(function (err) { console.warn('audio play failed:', err); });
+      }
 
-    var goodAudio = document.getElementById('goodEndingAudio');
-    if (goodAudio) {
-      goodAudio.volume = 0.7;
-      try { goodAudio.currentTime = 0; } catch (e) {}
-      goodAudio.play().catch(function (err) { console.warn('audio play failed:', err); });
+      setTimeout(function () {
+        var scroll = document.getElementById('goodScroll');
+        if (scroll) { scroll.classList.add('start'); }
+      }, 600);
+
+      if (humGain) humGain.gain.value = 0;
+      if (window._ambientNoiseGain) window._ambientNoiseGain.gain.value = 0;
+      return;
     }
 
-    setTimeout(function () {
-      var scroll = document.getElementById('goodScroll');
-      if (scroll) { scroll.classList.add('start'); }
-    }, 600);
-
-    if (humGain) humGain.gain.value = 0;
-    if (window._ambientNoiseGain) window._ambientNoiseGain.gain.value = 0;
-    return;
-  }
-
-  if (code === 'ключ от подвала') {
-    var l5 = document.getElementById('layer5');
-    var l5b = document.getElementById('layer5b');
-    if (l5) { l5.classList.remove('active'); l5.classList.add('exit'); }
-    if (l5b) {
-      l5b.classList.add('active');
-      l5b.style.opacity = '1';
-      l5b.style.visibility = 'visible';
-      l5b.style.transform = 'scale(1)';
+    if (code === 'ключ от подвала') {
+      var l5 = document.getElementById('layer5');
+      var l5b = document.getElementById('layer5b');
+      if (l5) { l5.classList.remove('active'); l5.classList.add('exit'); }
+      if (l5b) {
+        l5b.classList.add('active');
+        l5b.style.opacity = '1';
+        l5b.style.visibility = 'visible';
+        l5b.style.transform = 'scale(1)';
+      }
+      state.layer = '5b';
+      updateDolls();
+      setTimeout(function () { startTrap(); }, 700);
+      return;
     }
-    state.layer = '5b';
-    updateDolls();
-    setTimeout(function () { startTrap(); }, 700);
-    return;
-  }
 
-  glitch(document.querySelector('#layer5 .paper'));
-  beep(90, 0.2, 'square', 0.08);
-}
-   /* ============================================================
+    glitch(document.querySelector('#layer5 .paper'));
+    beep(90, 0.2, 'square', 0.08);
+  }
+    /* ============================================================
      ЛОВУШКА — финальная сцена
      ============================================================ */
   function startTrap() {
