@@ -296,6 +296,15 @@
   }
 
   /* ===== САД / ПЕРЕТАСКИВАНИЕ ===== */
+    #gMari.carried {
+    animation: mariSway 0.4s ease-in-out infinite alternate;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,.5));
+    cursor: grabbing;
+  }
+  @keyframes mariSway {
+    0%   { transform: rotate(-2deg) translateY(0); }
+    100% { transform: rotate(2deg) translateY(-3px); }
+  }
   .garden {
     position: relative;
     margin: 18px 0 10px;
@@ -915,12 +924,12 @@
     </div>
 
     <!-- игровое поле -->
-<div class="garden" id="garden">
-  <img id="gMari" class="g-item draggable" src="mariwalk.png" alt="Мари" draggable="false">
-  <img id="gBag"  class="g-item" src="bag.png" alt="мешок" draggable="true">
-  <img id="gBush" class="g-item" src="bush.png" alt="куст">
-  <img id="gShovel" class="g-item" src="shovel.png" alt="лопата" draggable="true">
-</div>
+    <div class="garden" id="garden">
+      <img id="gMari" class="g-item" src="mariwalk.png" alt="Мари" draggable="false">
+      <img id="gBag"  class="g-item" src="bag.png" alt="мешок" draggable="true">
+      <img id="gBush" class="g-item" src="bush.png" alt="куст">
+      <img id="gShovel" class="g-item" src="shovel.png" alt="лопата" draggable="true">
+    </div>
 
     <div class="note" id="gardenHint">возьми удобрение</div>
   </div>
@@ -1396,10 +1405,11 @@ function initGarden() {
 
   let step = 0;        // 0 старт, 1 мешок у Мари, 2 Мари у куста, 3 яма выкопана, 4 готово
   let dragging = null;
+  let bagOffsetX = 0, bagOffsetY = 0; // смещение мешка относительно Мари
 
   function setHint(t) { if (hint) hint.textContent = t; }
 
-  // --- обработчики dragstart / dragend для всех перетаскиваемых ---
+  // --- обработчики dragstart / dragend ---
   [bag, shovel, mari].forEach(function (el) {
     el.addEventListener('dragstart', function (e) {
       if (this.draggable !== true) { e.preventDefault(); return; }
@@ -1407,12 +1417,29 @@ function initGarden() {
       this.classList.add('carried');
       e.dataTransfer.effectAllowed = 'move';
       e.dataTransfer.setData('text/plain', this.id);
+
+      // если тащим Мари и мешок уже прикреплён — запоминаем смещение мешка
+      if (this === mari && step >= 1 && step < 4) {
+        bagOffsetX = parseInt(bag.style.left, 10) - mari.offsetLeft;
+        bagOffsetY = parseInt(bag.style.bottom, 10) - mari.offsetTop;
+      }
     });
+
     el.addEventListener('dragend', function () {
       this.classList.remove('carried');
       dragging = null;
       garden.classList.remove('dragover');
     });
+  });
+
+  // --- Мари перетаскивается вместе с мешком ---
+  mari.addEventListener('drag', function (e) {
+    if (dragging === mari && step >= 1 && step < 4) {
+      // мешок следует за Мари
+      bag.style.left = (e.clientX - garden.getBoundingClientRect().left + bagOffsetX) + 'px';
+      bag.style.top = (e.clientY - garden.getBoundingClientRect().top + bagOffsetY) + 'px';
+      bag.style.bottom = 'auto';
+    }
   });
 
   function allow(el, on) {
@@ -1429,14 +1456,14 @@ function initGarden() {
     allow(mari, false);
     if (step !== 0 || dragging !== bag) return;
 
-    // мешок прикрепляем к Мари
-    bag.style.left = 'calc(' + (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px)';
-    bag.style.bottom = '60px';
+    // мешок «прилипает» к Мари (позиционируем относительно неё)
+    bag.style.left = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
+    bag.style.top  = (mari.offsetTop + mari.offsetHeight * 0.55) + 'px';
+    bag.style.bottom = 'auto';
     bag.style.height = '50px';
-    bag.style.pointerEvents = 'none'; // теперь мешок двигается только вместе с Мари
+    bag.style.pointerEvents = 'none'; // теперь мешок таскается только с Мари
 
-    // Мари становится перетаскиваемой
-    mari.draggable = true;
+    mari.draggable = true; // теперь Мари можно тащить
 
     step = 1;
     beep(220, 0.15, 'sine', 0.05);
@@ -1464,11 +1491,11 @@ function initGarden() {
       mari.style.bottom = '20px';
 
       // мешок переезжает вместе с Мари
-      bag.style.left = 'calc(' + (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px)';
-      bag.style.bottom = '80px';
+      bag.style.left = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
+      bag.style.top  = (mari.offsetTop + mari.offsetHeight * 0.55) + 'px';
+      bag.style.bottom = 'auto';
 
-      // теперь мешок снова можно тащить отдельно
-      bag.style.pointerEvents = 'auto';
+      bag.style.pointerEvents = 'auto'; // теперь мешок снова можно тащить
 
       step = 2;
       beep(180, 0.2, 'sine', 0.06);
@@ -1489,7 +1516,7 @@ function initGarden() {
     if (step === 3 && dragging === bag) {
       bag.style.transition = 'all .6s ease';
       bag.style.left = (bush.offsetLeft + bush.offsetWidth * 0.3) + 'px';
-      bag.style.bottom = '0px';
+      bag.style.top  = (bush.offsetTop + bush.offsetHeight * 0.5) + 'px';
       bag.style.opacity = '0';
       step = 4;
       beep(60, 0.6, 'sawtooth', 0.1);
