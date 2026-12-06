@@ -1008,10 +1008,11 @@
     </div>
 
     <!-- красная стрелка-подсказка -->
-    <img id="redArrow" src="red.png" alt=""
-         style="position:absolute;top:42%;left:55%;width:70px;z-index:3;
-                pointer-events:none;opacity:0;transition:opacity .6s;
-                filter:drop-shadow(0 0 8px rgba(139,0,0,.8));">
+<img id="redArrow" src="red.png" alt=""
+     style="position:absolute;top:42%;left:55%;width:70px;z-index:3;
+            pointer-events:none;opacity:0;transition:opacity .6s;
+            transform:translate(-50%, -100%) translateY(-12px);
+            filter:drop-shadow(0 0 8px rgba(139,0,0,.8));">
 
     <!-- контейнер для кликабельных точек -->
     <div id="roomPoints" style="position:absolute;inset:0;z-index:4;"></div>
@@ -1763,9 +1764,10 @@ function initGarden() {
       if (idx >= ROOM_SEQUENCE.length) return;
       const p = ROOM_SEQUENCE[idx];
 
-      // стрелка над точкой
+           // стрелка НАД объектом (сдвиг вверх на высоту стрелки + отступ)
       arrow.style.left = p.x;
       arrow.style.top  = p.y;
+      arrow.style.transform = 'translate(-50%, -100%) translateY(-12px)';
       arrow.style.opacity = '1';
       arrow.classList.add('show');
 
