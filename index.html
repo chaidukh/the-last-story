@@ -116,8 +116,10 @@
     opacity: 0; visibility: hidden;
     transform: scale(.1);
     transition: transform .55s cubic-bezier(.7,0,.3,1), opacity .35s;
+    z-index: 10;
   }
-  .layer.active { opacity: 1; visibility: visible; transform: scale(1); }
+  .layer.active { opacity: 1; visibility: visible; transform: scale(1); z-index: 20; }
+  #layer4.active { z-index: 50; }
   .layer.exit { transform: scale(.05) rotate(6deg); opacity: 0; }
 
   /* ===== БУМАГА ===== */
@@ -318,7 +320,8 @@
     user-select: none;
     -webkit-user-drag: element;
   }
-  #gMari  { left: 8%;  bottom: 10px; height: 120px; transition: left .5s ease, opacity .4s; }
+  #gMari  { left: 8%;  bottom: 10px; height: 120px; transition: opacity .4s; }
+  
   #gBag   { left: 70%; bottom: 10px; height: 70px;  cursor: grab; transition: transform .2s; }
   #gBag.carried { cursor: grabbing; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); transform: translateY(-4px); }
   #gBush  { right: 8%; bottom: 20px; height: 110px; }
@@ -1411,7 +1414,7 @@ function initGarden() {
 
   // --- обработчики dragstart / dragend ---
   [bag, shovel, mari].forEach(function (el) {
-    el.addEventListener('dragstart', function (e) {
+       el.addEventListener('dragstart', function (e) {
       if (this.draggable !== true) { e.preventDefault(); return; }
       dragging = this;
       this.classList.add('carried');
@@ -1420,8 +1423,8 @@ function initGarden() {
 
       // если тащим Мари и мешок уже прикреплён — запоминаем смещение мешка
       if (this === mari && step >= 1 && step < 4) {
-        bagOffsetX = parseInt(bag.style.left, 10) - mari.offsetLeft;
-        bagOffsetY = parseInt(bag.style.bottom, 10) - mari.offsetTop;
+        bagOffsetX = bag.offsetLeft - mari.offsetLeft;
+        bagOffsetY = bag.offsetTop  - mari.offsetTop;
       }
     });
 
@@ -1433,11 +1436,21 @@ function initGarden() {
   });
 
   // --- Мари перетаскивается вместе с мешком ---
-  mari.addEventListener('drag', function (e) {
+  // Используем dragover на garden, чтобы позиция обновлялась стабильно
+  garden.addEventListener('dragover', function (e) {
     if (dragging === mari && step >= 1 && step < 4) {
-      // мешок следует за Мари
-      bag.style.left = (e.clientX - garden.getBoundingClientRect().left + bagOffsetX) + 'px';
-      bag.style.top = (e.clientY - garden.getBoundingClientRect().top + bagOffsetY) + 'px';
+      e.preventDefault();
+      const r = garden.getBoundingClientRect();
+      const mx = e.clientX - r.left;
+      const my = e.clientY - r.top;
+      // ставим Мари по курсору (центр картинки)
+      mari.style.left = (mx - mari.offsetWidth / 2) + 'px';
+      mari.style.top  = (my - mari.offsetHeight / 2) + 'px';
+      mari.style.bottom = 'auto';
+
+      // мешок следует за Мари (смещение bagOffsetX/Y)
+      bag.style.left = (parseInt(mari.style.left, 10) + bagOffsetX) + 'px';
+      bag.style.top  = (parseInt(mari.style.top, 10)  + bagOffsetY) + 'px';
       bag.style.bottom = 'auto';
     }
   });
@@ -1456,12 +1469,12 @@ function initGarden() {
     allow(mari, false);
     if (step !== 0 || dragging !== bag) return;
 
-    // мешок «прилипает» к Мари (позиционируем относительно неё)
+    // мешок «прилипает» к Мари
     bag.style.left = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
     bag.style.top  = (mari.offsetTop + mari.offsetHeight * 0.55) + 'px';
     bag.style.bottom = 'auto';
     bag.style.height = '50px';
-    bag.style.pointerEvents = 'none'; // теперь мешок таскается только с Мари
+    bag.style.pointerEvents = 'none';
 
     mari.draggable = true; // теперь Мари можно тащить
 
@@ -1490,10 +1503,11 @@ function initGarden() {
       mari.style.left = (bush.offsetLeft - mari.offsetWidth - 10) + 'px';
       mari.style.bottom = '20px';
 
-      // мешок переезжает вместе с Мари
+          // мешок переезжает вместе с Мари
       bag.style.left = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
       bag.style.top  = (mari.offsetTop + mari.offsetHeight * 0.55) + 'px';
       bag.style.bottom = 'auto';
+      bag.style.pointerEvents = 'auto';
 
       bag.style.pointerEvents = 'auto'; // теперь мешок снова можно тащить
 
@@ -1695,9 +1709,10 @@ function initGarden() {
   { x: '50%', y: '38%', text: 'что это там на столе...' }
 ];
 
-  function initRoom() {
+function initRoom() {
     if (roomInited) return;
     roomInited = true;
+    console.log('initRoom called');
 
     const room   = document.getElementById('darkRoom');
     const mask   = document.getElementById('flashlightMask');
@@ -1712,7 +1727,7 @@ function initGarden() {
     let doorTimer = null;
 
     room.addEventListener('mousemove', function (e) {
-      if (inputLocked) return;
+      // фонарик двигается СРАЗУ, не зависимо от inputLocked
       const r = room.getBoundingClientRect();
       const px = ((e.clientX - r.left) / r.width) * 100;
       const py = ((e.clientY - r.top)  / r.height) * 100;
@@ -1731,16 +1746,16 @@ function initGarden() {
 
     setTimeout(function () {
       say.classList.remove('show');
-    }, 4200);
+    }, 3200);
 
-    showSay('днём, я стащил ключ, чтобы сейчас незаметно, одним глазком посмотреть', 4400);
+    showSay('днём, я стащил ключ, чтобы сейчас незаметно, одним глазком посмотреть', 3400);
 
     setTimeout(function () {
       say.classList.remove('show');
       inputLocked = false;
       if (hint) { hint.textContent = 'найди красную стрелку'; hint.style.opacity = '.35'; }
       placePoint(0);
-    }, 8000);
+    }, 5600);
 
     function placePoint(idx) {
       if (idx >= ROOM_SEQUENCE.length) return;
