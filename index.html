@@ -1258,7 +1258,7 @@
     });
   }
 
-  /* ---------- САД / ПЕРЕТАСКИВАНИЕ (pointer + touch) ---------- */
+  /* ---------- САД / ПЕРЕТАСКИВАНИЕ (pointer events) ---------- */
   let gardenInited = false;
 
   function initGarden() {
@@ -1278,43 +1278,35 @@
     let dragging = null;
     let offsetX = 0, offsetY = 0;
     let bagOffsetX = 0, bagOffsetY = 0;
-    let touchActive = false;
+    let activePointer = null;
 
     function setHint(t) { if (hint) hint.textContent = t; }
     function getRect() { return garden.getBoundingClientRect(); }
 
-    function startDrag(el, e) {
-      if (e.type === 'mousedown' && touchActive) return;
+    function startDrag(el, clientX, clientY, pointerId) {
       if (el === mari && step === 0) return;
       if (el === bag && step === 1) return;
 
       dragging = el;
+      activePointer = pointerId;
       el.classList.add('carried');
 
       const r = getRect();
-      const pt = e.touches ? e.touches[0] : e;
-      offsetX = (pt.clientX - r.left) - el.offsetLeft;
-      offsetY = (pt.clientY - r.top)  - el.offsetTop;
+      offsetX = (clientX - r.left) - el.offsetLeft;
+      offsetY = (clientY - r.top)  - el.offsetTop;
 
       if (el === mari && step >= 1 && step < 4) {
-                bagOffsetX = bag.offsetLeft - mari.offsetLeft;
+        bagOffsetX = bag.offsetLeft - mari.offsetLeft;
         bagOffsetY = bag.offsetTop  - mari.offsetTop;
       }
-
-      if (e.type === 'touchstart') touchActive = true;
-
-      e.preventDefault();
-      e.stopPropagation();
     }
 
-    function moveDrag(e) {
+    function moveDrag(clientX, clientY) {
       if (!dragging) return;
-      e.preventDefault();
 
       const r = getRect();
-      const pt = e.touches ? e.touches[0] : e;
-      let x = (pt.clientX - r.left) - offsetX;
-      let y = (pt.clientY - r.top)  - offsetY;
+      let x = (clientX - r.left) - offsetX;
+      let y = (clientY - r.top)  - offsetY;
 
       x = Math.max(0, Math.min(x, r.width  - dragging.offsetWidth));
       y = Math.max(0, Math.min(y, r.height - dragging.offsetHeight));
@@ -1330,12 +1322,12 @@
       }
     }
 
-    function endDrag(e) {
+    function endDrag() {
       if (!dragging) return;
       const el = dragging;
       el.classList.remove('carried');
       dragging = null;
-      touchActive = false;
+      activePointer = null;
 
       const target = getDropTarget(el);
       handleDrop(el, target);
@@ -1353,8 +1345,8 @@
                cy >= tr.top  - pad && cy <= tr.bottom + pad;
       }
 
-      if (hit(mari, 24)) return mari;
-      if (hit(bush, 24)) return bush;
+      if (hit(mari, 30)) return mari;
+      if (hit(bush, 30)) return bush;
       return null;
     }
 
@@ -1418,18 +1410,34 @@
       }
     }
 
-    // --- слушатели: мышь + тач ---
+    // --- pointer events ---
     [bag, shovel, mari].forEach(function (el) {
-      el.addEventListener('mousedown', function (e) { startDrag(el, e); });
-      el.addEventListener('touchstart', function (e) { startDrag(el, e); }, { passive: false });
+      el.addEventListener('pointerdown', function (e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        el.setPointerCapture && el.setPointerCapture(e.pointerId);
+        startDrag(el, e.clientX, e.clientY, e.pointerId);
+      });
     });
 
-    document.addEventListener('mousemove', moveDrag);
-    document.addEventListener('touchmove', moveDrag, { passive: false });
+    document.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      if (activePointer !== null && e.pointerId !== activePointer) return;
+      e.preventDefault();
+      moveDrag(e.clientX, e.clientY);
+    }, { passive: false });
 
-    document.addEventListener('mouseup', endDrag);
-    document.addEventListener('touchend', endDrag);
-    document.addEventListener('touchcancel', endDrag);
+    document.addEventListener('pointerup', function (e) {
+      if (!dragging) return;
+      if (activePointer !== null && e.pointerId !== activePointer) return;
+      endDrag();
+    });
+
+    document.addEventListener('pointercancel', function (e) {
+      if (!dragging) return;
+      endDrag();
+    });
   }
 
   /* ---------- КУЛЬТ РОЗЫ ---------- */
