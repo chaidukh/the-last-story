@@ -1032,7 +1032,7 @@
 
 <!-- ================= СЛОЙ 4 — КОМНАТА С ФОНАРИКОМ ================= -->
 <div class="layer" id="layer4">
-  <div id="darkRoom" style="position:absolute;inset:0;background:#000;overflow:hidden;cursor:none;">
+  <div id="darkRoom" style="position:absolute;inset:0;background:#000;overflow:hidden;">
     <!-- базовый фон -->
     <img id="roomBg" src="room.png" alt=""
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;">
@@ -1044,25 +1044,14 @@
                 rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.96) 75%, #000 100%);">
     </div>
 
-    <!-- красная стрелка-подсказка -->
-<img id="redArrow" src="red.png" alt=""
-     style="position:absolute;top:42%;left:55%;width:70px;z-index:3;
-            pointer-events:none;opacity:0;transition:opacity .6s;
-            transform:translate(-50%, -100%) translateY(-12px);
-            filter:drop-shadow(0 0 8px rgba(139,0,0,.8));">
-
     <!-- контейнер для кликабельных точек -->
     <div id="roomPoints" style="position:absolute;inset:0;z-index:4;"></div>
 
+    <!-- красная стрелка-подсказка -->
+    <img id="redArrow" src="red.png" alt="">
+
     <!-- реплики / подложка -->
-    <div id="roomSay"
-         style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);
-                max-width:520px;width:90%;padding:14px 20px;
-                background:rgba(13,11,10,.85);border:1px solid var(--rose);
-                font-family:'Special Elite',monospace;font-size:14px;line-height:1.7;
-                color:var(--paper);opacity:0;transition:opacity .5s;z-index:10;
-                text-align:center;pointer-events:none;">
-    </div>
+    <div id="roomSay"></div>
 
     <!-- дверь -->
     <div id="escapeDoor"
@@ -1801,11 +1790,9 @@ function initGarden() {
       if (idx >= ROOM_SEQUENCE.length) return;
       const p = ROOM_SEQUENCE[idx];
 
-           // стрелка НАД объектом (сдвиг вверх на высоту стрелки + отступ)
+      // стрелка НАД объектом
       arrow.style.left = p.x;
       arrow.style.top  = p.y;
-      arrow.style.transform = 'translate(-50%, -100%) translateY(-12px)';
-      arrow.style.opacity = '1';
       arrow.classList.add('show');
 
       const point = document.createElement('div');
@@ -1824,7 +1811,6 @@ function initGarden() {
 
         point.remove();
         arrow.classList.remove('show');
-        arrow.style.opacity = '0';
 
         if (idx === ROOM_SEQUENCE.length - 1) {
           startFinale();
