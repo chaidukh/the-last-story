@@ -553,7 +553,7 @@
   .key:hover { transform: rotate(-12deg) scale(1.1); }
   .key.locked { filter: grayscale(1) brightness(.5); cursor: not-allowed; }
 
-  /* ===== КОМНАТА С ФОНАРИКОМ ===== */
+   /* ===== КОМНАТА С ФОНАРИКОМ ===== */
   #darkRoom.idle-shake {
     animation: idleShake .12s steps(2) infinite;
   }
@@ -562,8 +562,45 @@
     50%  { transform: translate(-1px, 1px); filter: hue-rotate(-10deg); }
     100% { transform: translate(1px, -1px); filter: none; }
   }
+
+  /* реплики в комнате */
+  #roomSay {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 520px;
+    width: 90%;
+    padding: 14px 20px;
+    background: rgba(13, 11, 10, .92);
+    border: 1px solid var(--rose);
+    font-family: 'Special Elite', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #d4c5a9;
+    opacity: 0;
+    transition: opacity .5s;
+    z-index: 100;
+    text-align: center;
+    pointer-events: none;
+  }
   #roomSay.show { opacity: 1; }
+
+  /* красная стрелка */
+  #redArrow {
+    position: absolute;
+    width: 70px;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .6s;
+    transform: translate(-50%, -100%) translateY(-12px);
+    filter: drop-shadow(0 0 8px rgba(139,0,0,.8));
+  }
   #redArrow.show { opacity: 1; }
+
+  /* курсор в комнате */
+  #darkRoom { cursor: crosshair; }
 
   /* ===== ФИНАЛ ===== */
   .final {
