@@ -752,6 +752,9 @@
   }
   @keyframes breathe {
     0%, 100% { opacity: 0.5; transform: scale(0.98); }
+    50%      {
+        @keyframes breathe {
+    0%, 100% { opacity: 0.5; transform: scale(0.98); }
     50%      { opacity: 1;   transform: scale(1.02); }
   }
 </style>
@@ -760,6 +763,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=IM+Fell+English:ital@0;1&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
+
+<!-- ===== ТРИГГЕР-ВОРНИНГ ===== -->
 <div id="triggerWarning">
   <div class="tw-box">
     <div class="tw-title">ПРЕДУПРЕЖДЕНИЕ</div>
@@ -771,6 +776,8 @@
     <button id="twAccept">Я ГОТОВ</button>
   </div>
 </div>
+
+<!-- ===== ПРЕЛОАДЕР ===== -->
 <div id="preloader">
   <img src="rose.png" alt="" onerror="this.style.display='none'">
 </div>
@@ -778,6 +785,7 @@
 <div class="dolls" id="dolls"></div>
 <button id="mute" aria-label="звук">ЗВУК: ВКЛ</button>
 
+<!-- ===== СЛОЙ 0: ПИСЬМО ===== -->
 <div class="layer active" id="layer0">
   <div class="paper">
     <div class="typewriter" id="typewriter"></div>
@@ -790,6 +798,7 @@
   </div>
 </div>
 
+<!-- ===== СЛОЙ 0b: ДНЕВНИК МАРИ ===== -->
 <div class="layer" id="layer0b">
   <div class="paper" style="background:#e8dcc0;">
     <div class="headline" style="font-size:20px;border-bottom:2px solid var(--ink);padding-bottom:6px;">день поездки</div>
@@ -808,6 +817,7 @@
   </div>
 </div>
 
+<!-- ===== СЛОЙ 1b: ПИСЬМО МАТЕРИ ===== -->
 <div class="layer" id="layer1b">
   <div class="paper" style="background:#e0d4b8;">
     <div class="headline" style="font-size:18px;border-bottom:1px solid var(--ink);padding-bottom:6px;">ПИСЬМО · НЕ ОТПРАВЛЕНО</div>
@@ -821,6 +831,7 @@
   </div>
 </div>
 
+<!-- ===== СЛОЙ 1: ГАЗЕТА + САД ===== -->
 <div class="layer" id="layer1">
   <div class="clipping" id="clipping1">
     <div class="tape"></div>
@@ -831,16 +842,17 @@
     </div>
 
     <div class="garden" id="garden">
-      <img id="gMari" class="g-item" src="mariwalk.png" alt="Мари">
-      <img id="gBag"  class="g-item" src="bag.png" alt="мешок">
-      <img id="gBush" class="g-item" src="bush.png" alt="куст">
-      <img id="gShovel" class="g-item" src="shovel.png" alt="лопата">
+      <img id="gMari"   class="g-item" src="mariwalk.png" alt="Мари">
+      <img id="gBag"    class="g-item" src="bag.png"      alt="мешок">
+      <img id="gBush"   class="g-item" src="bush.png"     alt="куст">
+      <img id="gShovel" class="g-item" src="shovel.png"   alt="лопата">
     </div>
 
     <div class="note" id="gardenHint">возьми удобрение</div>
   </div>
 </div>
 
+<!-- ===== СЛОЙ 2: КУЛЬТ РОЗЫ ===== -->
 <div class="layer" id="layer2">
   <div class="paper">
     <div class="headline" style="font-size:20px;border-bottom:1px solid var(--ink);padding-bottom:8px;">КУЛЬТ РОЗЫ</div>
@@ -848,19 +860,27 @@
       для правильного ухода за цветами, необходимо все сделать в правильной последовательности
     </p>
     <div class="archive" id="archive">
-      <div class="item" data-order="1" data-innocent="Обязательно попросить близких помочь Вам, ведь вместе веселее" data-terrible="НАЙТИ НЕВИННУЮ ДУШУ">
+      <div class="item" data-order="1"
+           data-innocent="Обязательно попросить близких помочь Вам, ведь вместе веселее"
+           data-terrible="НАЙТИ НЕВИННУЮ ДУШУ">
         <span class="icon">?</span>
         <span class="item-text">Обязательно попросить близких помочь Вам, ведь вместе веселее</span>
       </div>
-      <div class="item" data-order="2" data-innocent="Подготовить правильное удобрение" data-terrible="ЗАСТАВИТЬ ПРОЙТИ ЕЁ ЧЕРЕЗ ТЕЛЕСНЫЕ ИСПЫТАНИЯ, А ПОСЛЕ ПОДГОТОВИТЬ ЕЁ К ЖЕРТВОПРИНОШЕНИЮ">
+      <div class="item" data-order="2"
+           data-innocent="Подготовить правильное удобрение"
+           data-terrible="ЗАСТАВИТЬ ПРОЙТИ ЕЁ ЧЕРЕЗ ТЕЛЕСНЫЕ ИСПЫТАНИЯ, А ПОСЛЕ ПОДГОТОВИТЬ ЕЁ К ЖЕРТВОПРИНОШЕНИЮ">
         <span class="icon">?</span>
         <span class="item-text">Подготовить правильное удобрение</span>
       </div>
-      <div class="item" data-order="3" data-innocent="Выкопать аккуратную яму не повредив корни" data-terrible="ВЫКОПАТЬ ЯМУ ПОД КУСТАМИ РОЗ, НЕ ПОВРЕДИВ ИХ КОРНИ">
+      <div class="item" data-order="3"
+           data-innocent="Выкопать аккуратную яму не повредив корни"
+           data-terrible="ВЫКОПАТЬ ЯМУ ПОД КУСТАМИ РОЗ, НЕ ПОВРЕДИВ ИХ КОРНИ">
         <span class="icon">?</span>
         <span class="item-text">Выкопать аккуратную яму не повредив корни</span>
       </div>
-      <div class="item" data-order="4" data-innocent="Держать все в тайне секреты садоводства" data-terrible="ДЕРЖАТЬ В ТАЙНЕ ЗАМЫСЕЛ. В ПРОТИВНОМ СЛУЧАЕ, РИТУАЛ НЕ БУДЕТ СЧИТАТЬСЯ СОВЕРШЕННЫМ, ДАЖЕ ЕСЛИ РОЗЫ ПОДАЛИ ЗНАК ГОТОВНОСТИ БОГА ДАРОВАТЬ СИЛУ">
+      <div class="item" data-order="4"
+           data-innocent="Держать все в тайне секреты садоводства"
+           data-terrible="ДЕРЖАТЬ В ТАЙНЕ ЗАМЫСЕЛ. В ПРОТИВНОМ СЛУЧАЕ, РИТУАЛ НЕ БУДЕТ СЧИТАТЬСЯ СОВЕРШЕННЫМ, ДАЖЕ ЕСЛИ РОЗЫ ПОДАЛИ ЗНАК ГОТОВНОСТИ БОГА ДАРОВАТЬ СИЛУ">
         <span class="icon">?</span>
         <span class="item-text">Держать все в тайне секреты садоводства</span>
       </div>
@@ -869,6 +889,7 @@
   </div>
 </div>
 
+<!-- ===== СЛОЙ 3: ДОСЬЕ ===== -->
 <div class="layer" id="layer3">
   <div class="paper">
     <div class="headline" style="font-size:19px;border-bottom:1px solid var(--ink);padding-bottom:8px;">ДЕЛО №□ · ЭШТОН РЕДФОРД</div>
@@ -880,8 +901,15 @@
       </div>
       <div class="bio">
         <p style="font-size:11px;letter-spacing:1px;opacity:.6;margin-bottom:10px;">ФРАГМЕНТ ДЕЛА · ЧАСТЬ СЛОВ УТРАЧЕНА ПРИ ПЕРЕВОЗКЕ</p>
-        <p>Мальчик передан под опеку семьи <span class="blank" data-answer="розенберг" data-hint="фамилия из газеты" data-options="Розенберг|Редфорд|Эштон">______</span>, проживающей в доме посреди <span class="blank" data-answer="поля" data-hint="место, где росли розы" data-options="поля|города|леса">______</span>.</p>
-        <p>При обыске в его руках был найден <span class="blank" data-answer="ключ" data-hint="предмет, который он хранит до сих пор" data-options="ключ|мешок|нож">______</span> от запертой комнаты. Содержимое комнаты описано в отдельном протоколе.</p>
+        <p>Мальчик передан под опеку семьи
+          <span class="blank" data-answer="розенберг" data-hint="фамилия из газеты" data-options="Розенберг|Редфорд|Эштон">______</span>,
+          проживающей в доме посреди
+          <span class="blank" data-answer="поля" data-hint="место, где росли розы" data-options="поля|города|леса">______</span>.
+        </p>
+        <p>При обыске в его руках был найден
+          <span class="blank" data-answer="ключ" data-hint="предмет, который он хранит до сих пор" data-options="ключ|мешок|нож">______</span>
+          от запертой комнаты. Содержимое комнаты описано в отдельном протоколе.
+        </p>
         <p>Психиатр отмечает: при попытках приблизиться к правде пациент испытывает невыносимую физическую боль.</p>
         <p style="font-size:11px;opacity:.6;margin-top:10px;">нажми на пропуск — появятся слова, которые ты уже видел</p>
       </div>
@@ -894,6 +922,7 @@
   </div>
 </div>
 
+<!-- ===== СЛОЙ 4: ТЁМНАЯ КОМНАТА ===== -->
 <div class="layer" id="layer4">
   <div id="darkRoom" style="position:absolute;inset:0;background:#000;overflow:hidden;">
     <img id="roomBg" src="room.png" alt=""
@@ -922,6 +951,7 @@
   </div>
 </div>
 
+<!-- ===== СЛОЙ 5: ФИНАЛ ===== -->
 <div class="layer" id="layer5">
   <div class="paper final">
     <h2>что стало с семьёй?</h2>
@@ -936,6 +966,7 @@
   </div>
 </div>
 
+<!-- ===== СЛОЙ 5b: ЛОВУШКА ===== -->
 <div class="layer" id="layer5b">
   <div id="trapRoom" style="position:absolute;inset:0;background:#000;cursor:none;overflow:hidden;">
     <div id="trapSky"></div>
@@ -978,6 +1009,7 @@
   </div>
 </div>
 
+<!-- ===== СЛОЙ 5c: ХОРОШАЯ КОНЦОВКА ===== -->
 <div class="layer" id="layer5c" style="background:#f0ebe0;">
   <div id="goodEnding" style="position:absolute;inset:0;overflow:hidden;">
     <img class="confetti" src="confetti.gif" alt="" style="top:5%;left:5%;">
@@ -1014,6 +1046,7 @@
   </div>
 </div>
 
+<!-- ===== МОДАЛКА КОДА ===== -->
 <div id="codeModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99990;align-items:center;justify-content:center;">
   <div style="background:#0d0b0a;border:1px solid #6b1f2a;padding:28px;max-width:360px;width:90%;text-align:center;">
     <div style="font-family:'Special Elite',monospace;color:#d4c5a9;font-size:13px;letter-spacing:1px;margin-bottom:16px;">ВВЕДИ КОД</div>
@@ -1026,6 +1059,7 @@
   </div>
 </div>
 
+<!-- ===== СКРИМЕРЫ ===== -->
 <div id="screamer">
   <div class="flash"></div>
   <div class="face">X</div>
@@ -1034,9 +1068,9 @@
 
 <div id="blackout"><span>sub rosa</span></div>
 
-<audio id="endingAudio1" src="digital_pain.mp3" preload="auto"></audio>
-<audio id="endingAudio2" src="digital_pain.mp3" preload="auto"></audio>
-<audio id="goodEndingAudio" src="september.mp3" preload="auto"></audio>
+<audio id="endingAudio1"   src="digital_pain.mp3" preload="auto"></audio>
+<audio id="endingAudio2"   src="digital_pain.mp3" preload="auto"></audio>
+<audio id="goodEndingAudio" src="september.mp3"    preload="auto"></audio>
 
 <script>
 (function () {
@@ -1052,17 +1086,19 @@
   });
 
   /* ===== ТРИГГЕР-ВОРНИНГ ===== */
-  var twEl = document.getElementById('triggerWarning');
+  var twEl  = document.getElementById('triggerWarning');
   var twBtn = document.getElementById('twAccept');
   if (twBtn) {
     twBtn.addEventListener('click', function () {
       twEl.classList.add('hide');
-      setTimeout(function () { twEl.remove(); }, 1300);
+      setTimeout(function () {
+        if (twEl && twEl.parentNode) twEl.remove();
+      }, 1300);
       try { ensureAudio(); } catch (e) {}
     });
   }
 
-  const PASSWORD = 'sub rosa';
+  const PASSWORD     = 'sub rosa';
   const TOTAL_LAYERS = 6;
 
   const state = {
@@ -1076,7 +1112,7 @@
     muted: false
   };
 
-  const $ = (s) => document.querySelector(s);
+  const $  = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
 
   /* ---------- прогресс-куклы ---------- */
@@ -1087,9 +1123,12 @@
     d.dataset.i = i;
     dollsEl.appendChild(d);
   }
-  function updateDolls() {
+  function layerNumericValue(key) {
     var order = { '0b': 0.5, '1b': 1.5, '5b': 5.5, '5c': 5 };
-    var cur = order[state.layer] !== undefined ? order[state.layer] : state.layer;
+    return order[key] !== undefined ? order[key] : Number(key);
+  }
+  function updateDolls() {
+    var cur = layerNumericValue(state.layer);
     $$('.doll').forEach(function (d, i) {
       d.classList.toggle('filled', i <= cur);
     });
@@ -1098,6 +1137,7 @@
   /* ---------- звук ---------- */
   let audioCtx = null;
   let humOsc = null, humGain = null;
+
   function ensureAudio() {
     if (audioCtx) return;
     try {
@@ -1128,8 +1168,9 @@
       noise.start();
 
       window._ambientNoiseGain = noiseGain;
-    } catch (e) {}
+    } catch (e) { /* ignore */ }
   }
+
   function beep(freq, dur, type, vol) {
     if (state.muted) return;
     ensureAudio();
@@ -1143,6 +1184,7 @@
     o.start();
     o.stop(audioCtx.currentTime + (dur || 0.1));
   }
+
   document.getElementById('mute').addEventListener('click', function () {
     state.muted = !state.muted;
     this.textContent = state.muted ? 'ЗВУК: ВЫКЛ' : 'ЗВУК: ВКЛ';
@@ -1151,22 +1193,21 @@
   });
 
   /* ---------- переходы ---------- */
-   function goTo(n) {
+  function goTo(n) {
     if (n === state.layer) return;
-    const cur = document.getElementById('layer' + state.layer);
+    const cur  = document.getElementById('layer' + state.layer);
     const next = document.getElementById('layer' + n);
-    if (!next) { console.warn('goTo: no layer', n); return; }
     if (cur) { cur.classList.add('exit'); cur.classList.remove('active'); }
     setTimeout(function () {
       if (cur) cur.classList.remove('exit');
-      next.classList.add('active');
+      if (next) next.classList.add('active');
       state.layer = n;
       updateDolls();
-      if (n === 1) initGarden();
-      if (n === '0b') initLayer0b();
-      if (n === '1b') initLayer1b();
-      if (n === 2) resetArchive();
-      if (n === 4) initRoom();
+      if (n === 1)     initGarden();
+      if (n === '0b')  initLayer0b();
+      if (n === '1b')  initLayer1b();
+      if (n === 2)     resetArchive();
+      if (n === 4)     initRoom();
     }, 350);
   }
 
@@ -1176,9 +1217,11 @@
     el.classList.add('glitch');
     setTimeout(function () { el.classList.remove('glitch'); }, 400);
   }
+
   let screamTimer = null;
   function screamer() {
     const s = document.getElementById('screamer');
+    if (!s) return;
     s.classList.add('on');
     beep(80, 0.6, 'sawtooth', 0.15);
     clearTimeout(screamTimer);
@@ -1187,7 +1230,7 @@
     }, 1200);
   }
 
-  /* ---------- письмо ---------- */
+  /* ---------- ПИСЬМО ---------- */
   const letterText =
     'Здравствуй, уважаемый читатель.\n\n' +
     'Ты ступил на путь искателя правды. Ты переступил порог, за которым обыденность теряет власть, и я заявляю тебе точно: любопытство — не порок и, в данном случае, оно непременно будет вознаграждено.\n\n' +
@@ -1197,15 +1240,20 @@
 
   const tw = document.getElementById('typewriter');
   let ti = 0;
+
   function typeLetter() {
+    if (!tw) return;
     if (ti <= letterText.length) {
       tw.textContent = letterText.slice(0, ti);
       ti++;
       setTimeout(typeLetter, 18);
     } else {
-      const cur = document.createElement('span');
-      cur.className = 'cursor';
-      tw.appendChild(cur);
+      // не плодим курсоры при повторных вызовах
+      if (!tw.querySelector('.cursor')) {
+        const cur = document.createElement('span');
+        cur.className = 'cursor';
+        tw.appendChild(cur);
+      }
     }
   }
   typeLetter();
@@ -1213,20 +1261,23 @@
   function normalize(s) {
     return s.toLowerCase().replace(/\s+/g, ' ').trim();
   }
-     function checkPassword() {
+
+  function checkPassword() {
     const input = document.getElementById('answer');
+    if (!input) return;
     const val = normalize(input.value);
+
     if (val === PASSWORD) {
       beep(440, 0.15, 'sine', 0.06);
 
-      var l0 = document.getElementById('layer0');
+      // Прямой показ layer0b, без goTo
+      var l0  = document.getElementById('layer0');
       var l0b = document.getElementById('layer0b');
-      if (l0) { l0.classList.remove('active'); l0.classList.add('exit'); }
+      if (l0)  { l0.classList.remove('active'); l0.classList.add('exit'); }
       if (l0b) { l0b.classList.add('active'); }
       state.layer = '0b';
       updateDolls();
       setTimeout(function () { initLayer0b(); }, 400);
-
     } else {
       glitch(document.querySelector('#layer0 .paper'));
       state.errors++;
@@ -1236,20 +1287,26 @@
   }
 
   var submitBtn = document.getElementById('submitBtn');
-  submitBtn.addEventListener('click', checkPassword);
-  submitBtn.addEventListener('touchstart', function (e) {
-    e.preventDefault();
-    checkPassword();
-  }, { passive: false });
-
-  document.getElementById('answer').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.keyCode === 13) {
+  if (submitBtn) {
+    submitBtn.addEventListener('click', checkPassword);
+    submitBtn.addEventListener('touchstart', function (e) {
       e.preventDefault();
       checkPassword();
-    }
-  });
-  /* ---------- детское письмо ---------- */
-    function initLayer0b() {
+    }, { passive: false });
+  }
+
+  var answerInput = document.getElementById('answer');
+  if (answerInput) {
+    answerInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.keyCode === 13) {
+        e.preventDefault();
+        checkPassword();
+      }
+    });
+  }
+
+  /* ---------- ДЕТСКОЕ ПИСЬМО ---------- */
+  function initLayer0b() {
     var d = document.getElementById('childDrawing');
     if (!d || d.dataset.bound) return;
     d.dataset.bound = '1';
@@ -1269,13 +1326,10 @@
 
     d.addEventListener('click', onTap);
     d.addEventListener('touchstart', onTap, { passive: false });
-  }
-    d.addEventListener('click', onTap);
-    d.addEventListener('touchstart', onTap, { passive: false });
     d.addEventListener('pointerdown', onTap);
   }
 
-  /* ---------- письмо матери ---------- */
+  /* ---------- ПИСЬМО МАТЕРИ ---------- */
   function initLayer1b() {
     var r = document.getElementById('motherRedacted');
     if (!r || r.dataset.bound) return;
@@ -1290,7 +1344,7 @@
     });
   }
 
-  /* ---------- САД / ПЕРЕТАСКИВАНИЕ (pointer events) ---------- */
+  /* ---------- САД / ПЕРЕТАСКИВАНИЕ ---------- */
   let gardenInited = false;
 
   function initGarden() {
@@ -1304,6 +1358,8 @@
     const garden = document.getElementById('garden');
     const hint   = document.getElementById('gardenHint');
 
+    if (!bag || !shovel || !mari || !bush || !garden) return;
+
     const IMG_BUSH_PIT = 'pit.png';
 
     let step = 0;
@@ -1313,11 +1369,11 @@
     let activePointer = null;
 
     function setHint(t) { if (hint) hint.textContent = t; }
-    function getRect() { return garden.getBoundingClientRect(); }
+    function getRect()  { return garden.getBoundingClientRect(); }
 
     function startDrag(el, clientX, clientY, pointerId) {
       if (el === mari && step === 0) return;
-      if (el === bag && step === 1) return;
+      if (el === bag  && step === 1) return;
 
       dragging = el;
       activePointer = pointerId;
@@ -1343,13 +1399,13 @@
       x = Math.max(0, Math.min(x, r.width  - dragging.offsetWidth));
       y = Math.max(0, Math.min(y, r.height - dragging.offsetHeight));
 
-      dragging.style.left = x + 'px';
-      dragging.style.top  = y + 'px';
+      dragging.style.left   = x + 'px';
+      dragging.style.top    = y + 'px';
       dragging.style.bottom = 'auto';
 
       if (dragging === mari && step >= 1 && step < 4) {
-        bag.style.left = (x + bagOffsetX) + 'px';
-        bag.style.top  = (y + bagOffsetY) + 'px';
+        bag.style.left   = (x + bagOffsetX) + 'px';
+        bag.style.top    = (y + bagOffsetY) + 'px';
         bag.style.bottom = 'auto';
       }
     }
@@ -1371,6 +1427,7 @@
       const cy = er.top  + er.height / 2;
 
       function hit(target, pad) {
+        if (!target) return false;
         pad = pad || 0;
         const tr = target.getBoundingClientRect();
         return cx >= tr.left - pad && cx <= tr.right + pad &&
@@ -1385,8 +1442,8 @@
     function handleDrop(el, target) {
       // ШАГ 1: мешок на Мари
       if (step === 0 && el === bag && target === mari) {
-        bag.style.left = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
-        bag.style.top  = (mari.offsetTop + mari.offsetHeight * 0.55) + 'px';
+        bag.style.left   = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
+        bag.style.top    = (mari.offsetTop  + mari.offsetHeight * 0.55) + 'px';
         bag.style.bottom = 'auto';
         bag.style.height = '50px';
         step = 1;
@@ -1397,11 +1454,11 @@
 
       // ШАГ 2: Мари к кусту
       if (step === 1 && el === mari && target === bush) {
-        mari.style.left = (bush.offsetLeft - mari.offsetWidth - 10) + 'px';
-        mari.style.top  = '';
+        mari.style.left   = (bush.offsetLeft - mari.offsetWidth - 10) + 'px';
+        mari.style.top    = '';
         mari.style.bottom = '20px';
-        bag.style.left = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
-        bag.style.top  = (mari.offsetTop + mari.offsetHeight * 0.55) + 'px';
+        bag.style.left   = (mari.offsetLeft + mari.offsetWidth * 0.55) + 'px';
+        bag.style.top    = (mari.offsetTop  + mari.offsetHeight * 0.55) + 'px';
         bag.style.bottom = 'auto';
         step = 2;
         beep(180, 0.2, 'sine', 0.06);
@@ -1421,8 +1478,8 @@
       // ШАГ 4: мешок в яму
       if (step === 3 && el === bag && target === bush) {
         bag.style.transition = 'all .6s ease';
-        bag.style.left = (bush.offsetLeft + bush.offsetWidth * 0.3) + 'px';
-        bag.style.top  = (bush.offsetTop + bush.offsetHeight * 0.5) + 'px';
+        bag.style.left    = (bush.offsetLeft + bush.offsetWidth * 0.3) + 'px';
+        bag.style.top     = (bush.offsetTop  + bush.offsetHeight * 0.5) + 'px';
         bag.style.opacity = '0';
         step = 4;
         beep(60, 0.6, 'sawtooth', 0.1);
@@ -1448,7 +1505,7 @@
         if (e.button !== undefined && e.button !== 0) return;
         e.preventDefault();
         e.stopPropagation();
-        el.setPointerCapture && el.setPointerCapture(e.pointerId);
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
         startDrag(el, e.clientX, e.clientY, e.pointerId);
       });
     });
@@ -1463,6 +1520,11 @@
     document.addEventListener('pointerup', function (e) {
       if (!dragging) return;
       if (activePointer !== null && e.pointerId !== activePointer) return;
+      try {
+        if (dragging.releasePointerCapture) {
+          dragging.releasePointerCapture(e.pointerId);
+        }
+      } catch (err) {}
       endDrag();
     });
 
@@ -1601,22 +1663,28 @@
 
   function unlockKey() {
     const k = document.getElementById('key');
+    if (!k) return;
     k.classList.remove('locked');
     k.style.filter = 'none';
     k.style.cursor = 'pointer';
     k.src = 'key_dark.png';
-    document.getElementById('keyHint').textContent = 'ключ поворачивается…';
+    var kh = document.getElementById('keyHint');
+    if (kh) kh.textContent = 'ключ поворачивается…';
     beep(180, 0.4, 'sawtooth', 0.08);
     state.dossierDone = true;
   }
-  document.getElementById('key').addEventListener('click', function () {
-    if (this.classList.contains('locked')) {
-      glitch(document.querySelector('#layer3 .paper'));
-      return;
-    }
-    beep(220, 0.3, 'sine', 0.06);
-    goTo(4);
-  });
+
+  var keyEl = document.getElementById('key');
+  if (keyEl) {
+    keyEl.addEventListener('click', function () {
+      if (this.classList.contains('locked')) {
+        glitch(document.querySelector('#layer3 .paper'));
+        return;
+      }
+      beep(220, 0.3, 'sine', 0.06);
+      goTo(4);
+    });
+  }
 
   /* ---------- КОМНАТА С ФОНАРИКОМ ---------- */
   let roomInited = false;
@@ -1640,13 +1708,15 @@
     const points = document.getElementById('roomPoints');
     const door   = document.getElementById('escapeDoor');
 
+    if (!room || !mask || !arrow || !say || !points || !door) return;
+
     let finalPhase = false;
-    let doorTimer = null;
+    let doorTimer  = null;
     let sayHideTimer = null;
 
     room.addEventListener('mousemove', function (e) {
-      const r = room.getBoundingClientRect();
-      const px = ((e.clientX - r.left) / r.width) * 100;
+      const r  = room.getBoundingClientRect();
+      const px = ((e.clientX - r.left) / r.width)  * 100;
       const py = ((e.clientY - r.top)  / r.height) * 100;
       mask.style.setProperty('--rx', px + '%');
       mask.style.setProperty('--ry', py + '%');
@@ -1680,8 +1750,8 @@
       if (idx >= ROOM_SEQUENCE.length) return;
       const p = ROOM_SEQUENCE[idx];
 
-      arrow.style.left = p.x;
-      arrow.style.top  = p.y;
+      arrow.style.left  = p.x;
+      arrow.style.top   = p.y;
       arrow.classList.add('show');
       arrow.style.opacity = '1';
       arrow.style.display = 'block';
@@ -1731,7 +1801,7 @@
 
       setTimeout(function () {
         room.classList.remove('idle-shake');
-        door.style.opacity = '1';
+        door.style.opacity   = '1';
         door.style.transform = 'translateX(-50%) scale(1)';
         showSay('надо уходить. сейчас.');
 
@@ -1756,7 +1826,7 @@
     }
 
     function showSilhouetteScream() {
-      let ov = document.getElementById('silhouetteScream');
+      var ov = document.getElementById('silhouetteScream');
       if (!ov) {
         ov = document.createElement('div');
         ov.id = 'silhouetteScream';
@@ -1776,120 +1846,149 @@
   }
 
   /* ---------- ФИНАЛ ---------- */
-  document.getElementById('keepSecret').addEventListener('click', function () {
-    const b = document.getElementById('blackout');
-    b.classList.add('on');
+  var keepSecretBtn = document.getElementById('keepSecret');
+  if (keepSecretBtn) {
+    keepSecretBtn.addEventListener('click', function () {
+      const b = document.getElementById('blackout');
+      if (!b) return;
+      b.classList.add('on');
 
-    if (humGain) humGain.gain.value = 0;
-    if (window._ambientNoiseGain) window._ambientNoiseGain.gain.value = 0;
+      if (humGain) humGain.gain.value = 0;
+      if (window._ambientNoiseGain) window._ambientNoiseGain.gain.value = 0;
 
-    var audio = document.getElementById('endingAudio1');
-    if (audio) {
-      audio.volume = 0.7;
-      audio.play().catch(function (err) { console.warn('audio play failed:', err); });
-    }
+      var audio = document.getElementById('endingAudio1');
+      if (audio) {
+        audio.volume = 0.7;
+        audio.play().catch(function (err) { console.warn('audio play failed:', err); });
+      }
 
-    var rosaSpan = b.querySelector('span');
-    if (rosaSpan) rosaSpan.style.opacity = '0';
-
-    setTimeout(function () {
-      var info = document.createElement('div');
-      info.style.cssText = 'max-width:600px;text-align:center;line-height:1.8;font-family:"Special Elite",monospace;font-size:13px;color:#d4c5a9;opacity:0;transition:opacity 1.5s;padding:0 20px;';
-      info.innerHTML = 'Эштон так ничего и не вспомнил и живёт счастливую жизнь в неведении.<br><br>Но теперь эта правда обременяет лишь Вас...<br>И Розенбергов, вышедших на свободу.';
-      b.appendChild(info);
-      setTimeout(function () { info.style.opacity = '1'; }, 100);
+      var rosaSpan = b.querySelector('span');
+      if (rosaSpan) rosaSpan.style.opacity = '0';
 
       setTimeout(function () {
-        var sign = document.createElement('div');
-        sign.style.cssText = 'margin-top:30px;font-family:"Caveat",cursive;font-size:30px;color:#6b1f2a;opacity:0;transition:opacity 1.5s;';
-        sign.textContent = 'sub rosa';
-        b.appendChild(sign);
-        setTimeout(function () { sign.style.opacity = '1'; }, 100);
-      }, 2500);
+        var info = document.createElement('div');
+        info.style.cssText = 'max-width:600px;text-align:center;line-height:1.8;font-family:"Special Elite",monospace;font-size:13px;color:#d4c5a9;opacity:0;transition:opacity 1.5s;padding:0 20px;';
+        info.innerHTML = 'Эштон так ничего и не вспомнил и живёт счастливую жизнь в неведении.<br><br>Но теперь эта правда обременяет лишь Вас...<br>И Розенбергов, вышедших на свободу.';
+        b.appendChild(info);
+        setTimeout(function () { info.style.opacity = '1'; }, 100);
+
+        setTimeout(function () {
+          var sign = document.createElement('div');
+          sign.style.cssText = 'margin-top:30px;font-family:"Caveat",cursive;font-size:30px;color:#6b1f2a;opacity:0;transition:opacity 1.5s;';
+          sign.textContent = 'sub rosa';
+          b.appendChild(sign);
+          setTimeout(function () { sign.style.opacity = '1'; }, 100);
+        }, 2500);
+
+        setTimeout(function () {
+          var hint = document.createElement('div');
+          hint.style.cssText = 'margin-top:40px;font-family:"Special Elite",monospace;font-size:11px;color:#d4c5a9;opacity:0;transition:opacity 2s;letter-spacing:2px;';
+          hint.innerHTML = '<span style="color:#6b1f2a;">еэдусфэ нояш</span>';
+          b.appendChild(hint);
+          setTimeout(function () { hint.style.opacity = '0.5'; }, 100);
+        }, 5000);
+      }, 2600);
+    });
+  }
+
+  var tellTruthBtn = document.getElementById('tellTruth');
+  if (tellTruthBtn) {
+    tellTruthBtn.addEventListener('click', function () {
+      const b = document.getElementById('blackout');
+      if (!b) return;
+      b.classList.add('on');
+
+      if (humGain) humGain.gain.value = 0;
+      if (window._ambientNoiseGain) window._ambientNoiseGain.gain.value = 0;
+
+      var audio = document.getElementById('endingAudio2');
+      if (audio) {
+        audio.volume = 0.7;
+        audio.play().catch(function (err) { console.warn('audio play failed:', err); });
+      }
+
+      var rosaSpan = b.querySelector('span');
+      if (rosaSpan) rosaSpan.style.opacity = '0';
 
       setTimeout(function () {
-        var hint = document.createElement('div');
-        hint.style.cssText = 'margin-top:40px;font-family:"Special Elite",monospace;font-size:11px;color:#d4c5a9;opacity:0;transition:opacity 2s;letter-spacing:2px;';
-        hint.innerHTML = '<span style="color:#6b1f2a;">еэдусфэ нояш</span>';
-        b.appendChild(hint);
-        setTimeout(function () { hint.style.opacity = '0.5'; }, 100);
-      }, 5000);
-    }, 2600);
-  });
+        var info = document.createElement('div');
+        info.style.cssText = 'max-width:600px;text-align:center;line-height:1.8;font-family:"Special Elite",monospace;font-size:13px;color:#d4c5a9;opacity:0;transition:opacity 1.5s;padding:0 20px;';
+        info.innerHTML = 'Он узнал правду, от которой ему стало плохо.<br><br>Но он не остановился на этом... Не смирился с этой правдой и начал искать Розенбергов.<br><br><span style="color:#6b1f2a;font-weight:bold;">И это было последнее, что он сделал.</span>';
+        b.appendChild(info);
+        setTimeout(function () { info.style.opacity = '1'; }, 100);
 
-  document.getElementById('tellTruth').addEventListener('click', function () {
-    const b = document.getElementById('blackout');
-    b.classList.add('on');
-
-    if (humGain) humGain.gain.value = 0;
-    if (window._ambientNoiseGain) window._ambientNoiseGain.gain.value = 0;
-
-    var audio = document.getElementById('endingAudio2');
-    if (audio) {
-      audio.volume = 0.7;
-      audio.play().catch(function (err) { console.warn('audio play failed:', err); });
-    }
-
-    var rosaSpan = b.querySelector('span');
-    if (rosaSpan) rosaSpan.style.opacity = '0';
-
-    setTimeout(function () {
-      var info = document.createElement('div');
-      info.style.cssText = 'max-width:600px;text-align:center;line-height:1.8;font-family:"Special Elite",monospace;font-size:13px;color:#d4c5a9;opacity:0;transition:opacity 1.5s;padding:0 20px;';
-      info.innerHTML = 'Он узнал правду, от которой ему стало плохо.<br><br>Но он не остановился на этом... Не смирился с этой правдой и начал искать Розенбергов.<br><br><span style="color:#6b1f2a;font-weight:bold;">И это было последнее, что он сделал.</span>';
-      b.appendChild(info);
-      setTimeout(function () { info.style.opacity = '1'; }, 100);
-
-      setTimeout(function () {
-        var hint = document.createElement('div');
-        hint.style.cssText = 'margin-top:40px;font-family:"Special Elite",monospace;font-size:11px;color:#d4c5a9;opacity:0;transition:opacity 2s;letter-spacing:2px;';
-        hint.innerHTML = '<span style="color:#6b1f2a;">нояш сх тсжегог</span><br><span style="font-size:9px;opacity:.4;letter-spacing:1px;">сдвиг на три</span>';
-        b.appendChild(hint);
-        setTimeout(function () { hint.style.opacity = '0.5'; }, 100);
-      }, 5000);
-    }, 2600);
-  });
+        setTimeout(function () {
+          var hint = document.createElement('div');
+          hint.style.cssText = 'margin-top:40px;font-family:"Special Elite",monospace;font-size:11px;color:#d4c5a9;opacity:0;transition:opacity 2s;letter-spacing:2px;';
+          hint.innerHTML = '<span style="color:#6b1f2a;">нояш сх тсжегог</span><br><span style="font-size:9px;opacity:.4;letter-spacing:1px;">сдвиг на три</span>';
+          b.appendChild(hint);
+          setTimeout(function () { hint.style.opacity = '0.5'; }, 100);
+        }, 5000);
+      }, 2600);
+    });
+  }
 
   /* ---------- БЛОКИРОВКА УХОДА ---------- */
   window.addEventListener('beforeunload', function (e) {
-    var order = { '0b': 0.5, '1b': 1.5, '5b': 5.5 };
-    var cur = order[state.layer] !== undefined ? order[state.layer] : state.layer;
+    var cur = layerNumericValue(state.layer);
     if (cur > 0 && cur < 5) {
       e.preventDefault();
       e.returnValue = '';
+      return '';
     }
   });
 
   /* ---------- КОД ---------- */
-  document.getElementById('findCode').addEventListener('click', function () {
-    var modal = document.getElementById('codeModal');
-    modal.style.display = 'flex';
-    var inp = document.getElementById('codeInput');
-    inp.value = '';
-    setTimeout(function () { inp.focus(); }, 50);
-  });
+  var findCodeBtn = document.getElementById('findCode');
+  if (findCodeBtn) {
+    findCodeBtn.addEventListener('click', function () {
+      var modal = document.getElementById('codeModal');
+      if (!modal) return;
+      modal.style.display = 'flex';
+      var inp = document.getElementById('codeInput');
+      if (inp) {
+        inp.value = '';
+        setTimeout(function () { inp.focus(); }, 50);
+      }
+    });
+  }
 
-  document.getElementById('codeCancel').addEventListener('click', function () {
-    document.getElementById('codeModal').style.display = 'none';
-  });
+  var codeCancelBtn = document.getElementById('codeCancel');
+  if (codeCancelBtn) {
+    codeCancelBtn.addEventListener('click', function () {
+      var m = document.getElementById('codeModal');
+      if (m) m.style.display = 'none';
+    });
+  }
 
-  document.getElementById('codeOk').addEventListener('click', function () {
-    var code = document.getElementById('codeInput').value;
-    document.getElementById('codeModal').style.display = 'none';
-    handleCode(code);
-  });
+  var codeOkBtn = document.getElementById('codeOk');
+  if (codeOkBtn) {
+    codeOkBtn.addEventListener('click', function () {
+      var inp = document.getElementById('codeInput');
+      var code = inp ? inp.value : '';
+      var m = document.getElementById('codeModal');
+      if (m) m.style.display = 'none';
+      handleCode(code);
+    });
+  }
 
-  document.getElementById('codeInput').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') document.getElementById('codeOk').click();
-  });
+  var codeInputEl = document.getElementById('codeInput');
+  if (codeInputEl) {
+    codeInputEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        var ok = document.getElementById('codeOk');
+        if (ok) ok.click();
+      }
+    });
+  }
 
   function handleCode(code) {
     code = (code || '').toLowerCase().trim();
 
     if (code === 'выбрось ключ') {
-      var l5 = document.getElementById('layer5');
+      var l5  = document.getElementById('layer5');
       var l5c = document.getElementById('layer5c');
-      if (l5) { l5.classList.remove('active'); }
+      if (l5)  { l5.classList.remove('active'); l5.classList.add('exit'); }
       if (l5c) { l5c.classList.add('active'); }
       state.layer = '5c';
       updateDolls();
@@ -1903,7 +2002,7 @@
 
       setTimeout(function () {
         var scroll = document.getElementById('goodScroll');
-        if (scroll) { scroll.classList.add('start'); }
+        if (scroll) scroll.classList.add('start');
       }, 600);
 
       if (humGain) humGain.gain.value = 0;
@@ -1912,14 +2011,14 @@
     }
 
     if (code === 'ключ от подвала') {
-      var l5 = document.getElementById('layer5');
       var l5b = document.getElementById('layer5b');
-      if (l5) { l5.classList.remove('active'); l5.classList.add('exit'); }
+      var l5x = document.getElementById('layer5');
+      if (l5x) { l5x.classList.remove('active'); l5x.classList.add('exit'); }
       if (l5b) {
         l5b.classList.add('active');
-        l5b.style.opacity = '1';
+        l5b.style.opacity    = '1';
         l5b.style.visibility = 'visible';
-        l5b.style.transform = 'scale(1)';
+        l5b.style.transform  = 'scale(1)';
       }
       state.layer = '5b';
       updateDolls();
@@ -1932,26 +2031,33 @@
   }
 
   /* ---------- ЛОВУШКА ---------- */
+  let trapStarted = false;
+
   function startTrap() {
-    var room = document.getElementById('trapRoom');
-    var light = document.getElementById('trapLight');
-    var key = document.getElementById('trapKey');
-    var door = document.getElementById('trapDoor');
-    var hits = document.getElementById('trapHits');
-    var txt = document.getElementById('trapText');
-    var runText = document.getElementById('runText');
-    var choice = document.getElementById('trapChoice');
+    if (trapStarted) return;
+    trapStarted = true;
+
+    var room      = document.getElementById('trapRoom');
+    var light     = document.getElementById('trapLight');
+    var key       = document.getElementById('trapKey');
+    var door      = document.getElementById('trapDoor');
+    var hits      = document.getElementById('trapHits');
+    var txt       = document.getElementById('trapText');
+    var runText   = document.getElementById('runText');
+    var choice    = document.getElementById('trapChoice');
     var newspaper = document.getElementById('trapNewspaper');
-    var npText = document.getElementById('npText');
-    var layer = document.getElementById('layer5b');
+    var npText    = document.getElementById('npText');
+    var layer     = document.getElementById('layer5b');
+
+    if (!room || !light || !key || !door || !hits || !txt || !layer) return;
 
     if (humGain) humGain.gain.value = 0;
     if (window._ambientNoiseGain) window._ambientNoiseGain.gain.value = 0;
 
     room.addEventListener('mousemove', function (e) {
       var r = room.getBoundingClientRect();
-      var x = ((e.clientX - r.left) / r.width) * 100;
-      var y = ((e.clientY - r.top) / r.height) * 100;
+      var x = ((e.clientX - r.left) / r.width)  * 100;
+      var y = ((e.clientY - r.top)  / r.height) * 100;
       light.style.setProperty('--tx', x + '%');
       light.style.setProperty('--ty', y + '%');
     });
@@ -1968,10 +2074,10 @@
     key.addEventListener('click', function () {
       beep(180, 0.5, 'sine', 0.08);
       key.style.transform = 'scale(0)';
-      key.style.opacity = '0';
+      key.style.opacity   = '0';
       txt.innerHTML = 'Ты решил забрать ключ.<br>Ты действительно хочешь знать, что за той дверью.';
       setTimeout(function () {
-        door.style.opacity = '1';
+        door.style.opacity   = '1';
         door.style.transform = 'translateX(-50%) scale(1)';
         beep(60, 2, 'sine', 0.06);
       }, 1500);
@@ -1983,67 +2089,87 @@
       layer.classList.add('bloody');
       beep(80, 1.5, 'sawtooth', 0.2);
       hits.style.display = 'block';
+
       for (var i = 0; i < 40; i++) {
-        var hp = document.createElement('div');
-        hp.className = 'hitpoint';
-        hp.style.left = (Math.random() * 90) + '%';
-        hp.style.top = (Math.random() * 90) + '%';
-        hp.addEventListener('mouseover', function () {
-          beep(900 + Math.random() * 400, 0.08, 'square', 0.06);
-        });
-        hp.addEventListener('click', function () {
-          beep(1200 + Math.random() * 300, 0.1, 'square', 0.08);
-          this.style.transform = 'scale(2)';
-          this.style.opacity = '0';
-        });
-        hits.appendChild(hp);
+        (function () {
+          var hp = document.createElement('div');
+          hp.className = 'hitpoint';
+          hp.style.left = (Math.random() * 90) + '%';
+          hp.style.top  = (Math.random() * 90) + '%';
+          hp.addEventListener('mouseover', function () {
+            beep(900 + Math.random() * 400, 0.08, 'square', 0.06);
+          });
+          hp.addEventListener('click', function () {
+            beep(1200 + Math.random() * 300, 0.1, 'square', 0.08);
+            this.style.transform = 'scale(2)';
+            this.style.opacity   = '0';
+          });
+          hits.appendChild(hp);
+        })();
       }
-      runText.style.display = 'flex';
+
+      if (runText) runText.style.display = 'flex';
       beep(60, 3, 'sawtooth', 0.15);
+
       setTimeout(function () {
-        runText.style.display = 'none';
+        if (runText) runText.style.display = 'none';
         hits.style.display = 'none';
         layer.classList.remove('bloody');
         door.style.opacity = '0';
-        txt.innerHTML = 'Они поймали тебя.<br><br>Ты именно там, где они говорили тебе копать яму. Прямо под Луной. Прямо под розовыми кустами.<br><br>Теперь ты понимаешь: всё это было жертвоприношением. И тот, кого ты лично перетаскивал из той комнаты — предыдущий обитатель дома.<br><br>Но уже слишком поздно. Им нужен ключ.';
+                txt.innerHTML = 'Они поймали тебя.<br><br>Ты именно там, где они говорили тебе копать яму. Прямо под Луной. Прямо под розовыми кустами.<br><br>Теперь ты понимаешь: всё это было жертвоприношением. И тот, кого ты лично перетаскивал из той комнаты — предыдущий обитатель дома.<br><br>Но уже слишком поздно. Им нужен ключ.';
         txt.style.opacity = '1';
         setTimeout(function () {
-          choice.style.display = 'flex';
+          if (choice) choice.style.display = 'flex';
         }, 6000);
       }, 4000);
     });
 
-    document.getElementById('giveKey').addEventListener('click', function () {
-      choice.style.display = 'none';
-      var sky = document.getElementById('trapSky');
-      if (sky) sky.classList.add('show');
-      txt.innerHTML = 'Ты не хочешь отдавать им ключ, тебе очень страшно.<br><br>Они начинают кричать, чтобы ты сказал, где ключ.<br><br>Но тебе очень страшно и холодно...';
-      txt.style.opacity = '1';
-      beep(60, 2, 'sawtooth', 0.1);
-      endTrap();
-    });
+    var giveKeyBtn = document.getElementById('giveKey');
+    if (giveKeyBtn) {
+      giveKeyBtn.addEventListener('click', function () {
+        if (!choice) return;
+        choice.style.display = 'none';
+        var sky = document.getElementById('trapSky');
+        if (sky) sky.classList.add('show');
+        txt.innerHTML = 'Ты не хочешь отдавать им ключ, тебе очень страшно.<br><br>Они начинают кричать, чтобы ты сказал, где ключ.<br><br>Но тебе очень страшно и холодно...';
+        txt.style.opacity = '1';
+        beep(60, 2, 'sawtooth', 0.1);
+        endTrap();
+      });
+    }
 
-    document.getElementById('keepKey').addEventListener('click', function () {
-      choice.style.display = 'none';
-      var sky = document.getElementById('trapSky');
-      if (sky) sky.classList.add('show');
-      txt.innerHTML = 'Ты сжимаешь ключ в руке.<br><br>Они начинают кричать, чтобы ты сказал, где он.<br><br>Но тебе очень страшно и холодно...';
-      txt.style.opacity = '1';
-      beep(60, 2, 'sawtooth', 0.1);
-      endTrap();
-    });
+    var keepKeyBtn = document.getElementById('keepKey');
+    if (keepKeyBtn) {
+      keepKeyBtn.addEventListener('click', function () {
+        if (!choice) return;
+        choice.style.display = 'none';
+        var sky = document.getElementById('trapSky');
+        if (sky) sky.classList.add('show');
+        txt.innerHTML = 'Ты сжимаешь ключ в руке.<br><br>Они начинают кричать, чтобы ты сказал, где он.<br><br>Но тебе очень страшно и холодно...';
+        txt.style.opacity = '1';
+        beep(60, 2, 'sawtooth', 0.1);
+        endTrap();
+      });
+    }
 
+    let trapEnded = false;
     function endTrap() {
+      if (trapEnded) return;
+      trapEnded = true;
+
       setTimeout(function () {
         txt.innerHTML = '<span style="color:#6b1f2a;font-size:18px;">Такова цена любопытства.</span>';
         txt.style.opacity = '1';
         beep(50, 3, 'sine', 0.05);
       }, 4000);
+
       setTimeout(function () {
         txt.style.opacity = '0';
+        if (!newspaper) return;
         newspaper.style.display = 'block';
         setTimeout(function () { newspaper.classList.add('show'); }, 100);
         setTimeout(function () {
+          if (!npText) return;
           npText.classList.add('glitch-out');
           npText.innerHTML = '▓▒░ ██▓▒░ █████ ▒░▓ ██▓▒░ █████ ▒░▓ ██▒░ █████ ▒░▓ ██▓▒░ █████';
           beep(30, 5, 'sawtooth', 0.08);
