@@ -2,30 +2,19 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>sub rosa</title>
 <style>
   /* ===== ТРИГГЕР-ВОРНИНГ ===== */
   #triggerWarning {
-    position: fixed;
-    inset: 0;
-    background: #000;
-    z-index: 100001;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    opacity: 1;
-    transition: opacity 1.2s ease;
+    position: fixed; inset: 0; background: #000; z-index: 100001;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; opacity: 1; transition: opacity 1.2s ease;
   }
   #triggerWarning.hide { opacity: 0; pointer-events: none; }
   .tw-box {
-    max-width: 520px;
-    width: 100%;
-    border: 1px solid var(--rose);
-    padding: 32px 28px;
-    text-align: center;
-    background: #0d0b0a;
+    max-width: 520px; width: 100%; border: 1px solid var(--rose);
+    padding: 32px 28px; text-align: center; background: #0d0b0a;
     box-shadow: 0 0 60px rgba(107,31,42,.3);
     animation: twPulse 3s ease-in-out infinite;
   }
@@ -34,37 +23,25 @@
     50%      { box-shadow: 0 0 90px rgba(107,31,42,.5); }
   }
   .tw-title {
-    font-family: 'IM Fell English', serif;
-    font-size: 22px;
-    letter-spacing: 4px;
-    color: var(--rose);
-    margin-bottom: 22px;
+    font-family: 'IM Fell English', serif; font-size: 22px;
+    letter-spacing: 4px; color: var(--rose); margin-bottom: 22px;
     text-transform: uppercase;
   }
   .tw-text {
-    font-family: 'Special Elite', monospace;
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--paper);
-    letter-spacing: .5px;
+    font-family: 'Special Elite', monospace; font-size: 13px;
+    line-height: 1.9; color: var(--paper); letter-spacing: .5px;
     margin-bottom: 28px;
   }
   .tw-text p { margin-bottom: 6px; }
   #twAccept {
-    font-family: 'Special Elite', monospace;
-    font-size: 14px;
-    letter-spacing: 2px;
-    background: transparent;
-    border: 1.5px solid var(--rose);
-    color: var(--rose);
-    padding: 12px 28px;
-    cursor: pointer;
+    font-family: 'Special Elite', monospace; font-size: 14px;
+    letter-spacing: 2px; background: transparent;
+    border: 1.5px solid var(--rose); color: var(--rose);
+    padding: 12px 28px; cursor: pointer;
     transition: background .2s, color .2s;
   }
-  #twAccept:hover {
-    background: var(--rose);
-    color: var(--paper);
-  }
+  #twAccept:hover { background: var(--rose); color: var(--paper); }
+
   /* ===== ПАЛИТРА И БАЗА ===== */
   :root {
     --bg: #0d0b0a;
@@ -84,6 +61,8 @@
     overflow: hidden;
     cursor: default;
     user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
   body::before {
     content: '';
@@ -154,31 +133,22 @@
   /* ===== ПИСЬМО ===== */
   .typewriter {
     font-family: 'Special Elite', 'Courier New', monospace;
-    font-size: 15px;
-    line-height: 1.75;
-    letter-spacing: .2px;
-    white-space: pre-wrap;
-    min-height: 260px;
+    font-size: 15px; line-height: 1.75; letter-spacing: .2px;
+    white-space: pre-wrap; min-height: 260px;
   }
-  .typewriter .line { display: block; }
-  .typewriter .line:nth-child(3n) { margin-left: 3px; }
-  .typewriter .line:nth-child(4n) { margin-left: -2px; }
   .cursor {
     display: inline-block;
     width: 8px; height: 16px;
     background: var(--ink);
-    margin-left: 2px;
-    vertical-align: -2px;
+    margin-left: 2px; vertical-align: -2px;
     animation: blink 1s steps(1) infinite;
   }
   @keyframes blink { 50% { opacity: 0; } }
 
   .signature {
     font-family: 'Caveat', 'Segoe Script', cursive;
-    font-size: 30px;
-    color: var(--rose);
-    text-align: right;
-    margin-top: 14px;
+    font-size: 30px; color: var(--rose);
+    text-align: right; margin-top: 14px;
     transform: rotate(-2deg);
   }
 
@@ -193,31 +163,25 @@
     background: transparent;
     border: none; outline: none;
     font-family: 'Special Elite', monospace;
-    font-size: 16px;
-    color: var(--ink);
+    font-size: 16px; color: var(--ink);
     letter-spacing: 2px;
     user-select: text;
+    -webkit-user-select: text;
   }
   .stamp-btn {
     font-family: 'Special Elite', monospace;
-    font-size: 18px;
-    background: transparent;
-    border: 2px solid var(--rose);
-    color: var(--rose);
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    cursor: pointer;
-    transform: rotate(-6deg);
+    font-size: 18px; background: transparent;
+    border: 2px solid var(--rose); color: var(--rose);
+    width: 44px; height: 44px; border-radius: 50%;
+    cursor: pointer; transform: rotate(-6deg);
     opacity: .75;
     transition: opacity .2s, transform .2s;
   }
   .stamp-btn:hover { opacity: 1; transform: rotate(0deg) scale(1.06); }
 
   .hint {
-    margin-top: 18px;
-    font-size: 11px;
-    color: rgba(0,0,0,.45);
-    letter-spacing: 1px;
+    margin-top: 18px; font-size: 11px;
+    color: rgba(0,0,0,.45); letter-spacing: 1px;
   }
 
   /* ===== ГАЗЕТНАЯ ВЫРЕЗКА ===== */
@@ -246,43 +210,31 @@
   }
   .headline {
     font-family: 'IM Fell English', 'Georgia', serif;
-    font-size: 26px;
-    font-weight: bold;
-    text-align: center;
-    line-height: 1.15;
+    font-size: 26px; font-weight: bold;
+    text-align: center; line-height: 1.15;
     border-bottom: 3px double var(--ink);
-    padding-bottom: 10px;
-    margin-bottom: 14px;
+    padding-bottom: 10px; margin-bottom: 14px;
     letter-spacing: .5px;
   }
   .subhead {
-    text-align: center;
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-    opacity: .7;
+    text-align: center; font-size: 12px;
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 18px; opacity: .7;
   }
   .columns {
-    column-count: 2;
-    column-gap: 20px;
-    font-size: 12.5px;
-    line-height: 1.6;
-    text-align: justify;
+    column-count: 2; column-gap: 20px;
+    font-size: 12.5px; line-height: 1.6; text-align: justify;
   }
   .columns p { margin-bottom: 10px; break-inside: avoid; }
   .dropcap::first-letter {
     font-family: 'IM Fell English', serif;
-    font-size: 38px;
-    float: left;
-    line-height: .85;
-    padding: 2px 6px 0 0;
+    font-size: 38px; float: left;
+    line-height: .85; padding: 2px 6px 0 0;
   }
   .redacted {
     background: var(--ink);
     color: transparent;
-    padding: 0 4px;
-    border-radius: 1px;
+    padding: 0 4px; border-radius: 1px;
     user-select: none;
     transition: background .3s, color .3s;
   }
@@ -298,7 +250,7 @@
   }
 
   /* ===== САД / ПЕРЕТАСКИВАНИЕ ===== */
-    #gMari.carried {
+  #gMari.carried {
     animation: mariSway 0.4s ease-in-out infinite alternate;
     filter: drop-shadow(0 10px 15px rgba(0,0,0,.5));
     cursor: grabbing;
@@ -307,7 +259,7 @@
     0%   { transform: rotate(-2deg) translateY(0); }
     100% { transform: rotate(2deg) translateY(-3px); }
   }
-   .garden {
+  .garden {
     position: relative;
     margin: 18px 0 10px;
     height: 220px;
@@ -315,35 +267,36 @@
     border: 1px solid rgba(0,0,0,.2);
     overflow: hidden;
     touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
   .g-item {
     position: absolute;
     user-select: none;
-    -webkit-user-drag: element;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    pointer-events: auto;
   }
   #gMari  { left: 8%;  bottom: 10px; height: 120px; transition: opacity .4s; }
-  
-  #gBag   { left: 70%; bottom: 10px; height: 70px;  cursor: grab; transition: transform .2s; }
-  #gBag.carried { cursor: grabbing; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); transform: translateY(-4px); }
+  #gBag   { left: 70%; bottom: 10px; height: 70px;  cursor: grab; }
   #gBush  { right: 8%; bottom: 20px; height: 110px; }
-  #gShovel{ left: 40%; bottom: 10px; height: 90px;  cursor: grab; transition: transform .2s; }
+  #gShovel{ left: 40%; bottom: 10px; height: 90px;  cursor: grab; }
   .garden.dragover #gBush,
   .garden.dragover #gMari { outline: 2px dashed var(--rose); outline-offset: 4px; }
 
   .note {
     font-family: 'Caveat', cursive;
-    font-size: 19px;
-    color: var(--rose);
-    margin-top: 8px;
-    transform: rotate(-1deg);
+    font-size: 19px; color: var(--rose);
+    margin-top: 8px; transform: rotate(-1deg);
   }
 
   /* ===== АРХИВ / ПРЕДМЕТЫ ===== */
   .archive {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-top: 18px;
+    gap: 14px; margin-top: 18px;
   }
   .item {
     background: rgba(255,255,255,.35);
@@ -362,29 +315,18 @@
   .item:hover { transform: translateY(-3px) rotate(-.5deg); background: rgba(255,255,255,.55); }
   .item .icon {
     font-family: 'Special Elite', monospace;
-    font-size: 22px;
-    color: var(--rose);
-    letter-spacing: 1px;
-    line-height: 1;
+    font-size: 22px; color: var(--rose);
+    letter-spacing: 1px; line-height: 1;
   }
   .item.done { pointer-events: none; opacity: .55; }
-  .item.done::after {
-    content: '✓';
-    position: absolute; top: 6px; right: 10px;
-    color: var(--garden); font-size: 18px; font-weight: bold;
-  }
   .item.correct {
     background: rgba(58,74,53,.18);
     border-color: var(--garden);
     pointer-events: none;
   }
   .item.correct .icon { color: var(--garden); }
-  .item.wrong {
-    animation: shake .4s;
-    border-color: var(--alert);
-  }
+  .item.wrong { animation: shake .4s; border-color: var(--alert); }
   .item.wrong .icon { color: var(--alert); }
-  .item.shake { animation: shake .4s; }
   @keyframes shake {
     0%,100% { transform: translateX(0); }
     20% { transform: translateX(-6px); }
@@ -393,10 +335,8 @@
     80% { transform: translateX(4px); }
   }
   .order-hint {
-    margin-top: 14px;
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: rgba(0,0,0,.5);
+    margin-top: 14px; font-size: 11px;
+    letter-spacing: 1px; color: rgba(0,0,0,.5);
     text-align: center;
   }
   #cultIntro.revealed {
@@ -418,24 +358,10 @@
     box-shadow: 0 6px 16px rgba(0,0,0,.4);
     position: relative;
   }
-  .polaroid .photo {
-    width: 100%; aspect-ratio: 1;
-    background: linear-gradient(135deg, #4a4038, #2a2420);
-    filter: sepia(.5) contrast(.9) brightness(.8);
-    position: relative;
-    overflow: hidden;
-  }
-  .polaroid .photo::after {
-    content: '';
-    position: absolute; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='80' height='80' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
-  }
   .polaroid .caption {
     font-family: 'Caveat', cursive;
-    font-size: 17px;
-    color: #333;
-    text-align: center;
-    margin-top: 6px;
+    font-size: 17px; color: #333;
+    text-align: center; margin-top: 6px;
   }
   .bio { flex: 1; font-family: 'Special Elite', monospace; font-size: 13.5px; line-height: 1.7; }
 
@@ -543,8 +469,7 @@
   }
 
   .key-zone {
-    margin-top: 18px;
-    text-align: center;
+    margin-top: 18px; text-align: center;
   }
   .key {
     display: inline-block;
@@ -554,17 +479,15 @@
   .key:hover { transform: rotate(-12deg) scale(1.1); }
   .key.locked { filter: grayscale(1) brightness(.5); cursor: not-allowed; }
 
-   /* ===== КОМНАТА С ФОНАРИКОМ ===== */
-  #darkRoom.idle-shake {
-    animation: idleShake .12s steps(2) infinite;
-  }
+  /* ===== КОМНАТА С ФОНАРИКОМ ===== */
+  #darkRoom.idle-shake { animation: idleShake .12s steps(2) infinite; }
   @keyframes idleShake {
     0%   { transform: translate(0); filter: none; }
     50%  { transform: translate(-1px, 1px); filter: hue-rotate(-10deg); }
     100% { transform: translate(1px, -1px); filter: none; }
   }
+  #darkRoom { cursor: crosshair; }
 
-  /* реплики в комнате */
   #roomSay {
     position: absolute;
     bottom: 60px;
@@ -573,47 +496,39 @@
     max-width: 520px;
     width: 90%;
     padding: 14px 20px;
-    background: rgba(13, 11, 10, .92);
-    border: 1px solid var(--rose);
+    background: rgba(13, 11, 10, .95);
+    border: 1px solid #6b1f2a;
     font-family: 'Special Elite', monospace;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.7;
-    color: #d4c5a9;
+    color: #f0e6d2 !important;
     opacity: 0;
-    transition: opacity .5s;
-    z-index: 100;
+    transition: opacity .35s;
+    z-index: 200;
     text-align: center;
     pointer-events: none;
+    display: block;
   }
-  #roomSay.show { opacity: 1; }
+  #roomSay.show { opacity: 1 !important; }
 
-  /* красная стрелка */
   #redArrow {
     position: absolute;
-    width: 70px;
-    z-index: 90;
+    width: 60px;
+    z-index: 150;
     pointer-events: none;
     opacity: 0;
-    transition: opacity .6s;
-    transform: translate(-50%, -100%) translateY(-12px);
-    filter: drop-shadow(0 0 8px rgba(139,0,0,.8));
+    transition: opacity .4s;
+    transform: translate(-50%, -100%) translateY(-10px);
+    filter: drop-shadow(0 0 10px rgba(255,0,0,.9));
   }
-  #redArrow.show { opacity: 1; }
-
-  /* курсор в комнате */
-  #darkRoom { cursor: crosshair; }
+  #redArrow.show { opacity: 1 !important; }
 
   /* ===== ФИНАЛ ===== */
-  .final {
-    text-align: center;
-    max-width: 520px;
-  }
+  .final { text-align: center; max-width: 520px; }
   .final h2 {
     font-family: 'IM Fell English', serif;
-    font-size: 24px;
-    color: var(--rose);
-    margin-bottom: 18px;
-    letter-spacing: 1px;
+    font-size: 24px; color: var(--rose);
+    margin-bottom: 18px; letter-spacing: 1px;
   }
   .final p { font-size: 14px; line-height: 1.8; margin-bottom: 22px; }
   .btn {
@@ -624,8 +539,7 @@
     background: transparent;
     color: var(--paper);
     font-family: 'Special Elite', monospace;
-    font-size: 13px;
-    letter-spacing: 1px;
+    font-size: 13px; letter-spacing: 1px;
     cursor: pointer;
     transition: background .2s, color .2s;
   }
@@ -635,11 +549,9 @@
 
   /* ===== ПРОГРЕСС-КУКЛЫ ===== */
   .dolls {
-    position: fixed;
-    top: 16px; right: 16px;
+    position: fixed; top: 16px; right: 16px;
     display: flex; gap: 4px;
-    z-index: 9997;
-    opacity: .55;
+    z-index: 9997; opacity: .55;
     pointer-events: none;
   }
   .doll {
@@ -649,20 +561,10 @@
     border: 1.5px solid rgba(212,197,169,.4);
     position: relative;
   }
-  .doll::after {
-    content: '';
-    position: absolute; bottom: -3px; left: 50%;
-    transform: translateX(-50%);
-    width: 8px; height: 3px;
-    border-radius: 50%;
-    background: rgba(212,197,169,.25);
-  }
   .doll.filled { background: var(--rose); border-color: var(--rose); box-shadow: 0 0 8px rgba(107,31,42,.7); }
 
   /* ===== ГЛИТЧ ===== */
-  .glitch {
-    animation: glitch .35s steps(2);
-  }
+  .glitch { animation: glitch .35s steps(2); }
   @keyframes glitch {
     0% { transform: translate(0); filter: none; }
     20% { transform: translate(-5px, 2px); filter: hue-rotate(90deg) saturate(2); }
@@ -675,21 +577,17 @@
   /* ===== СКРИМЕР ===== */
   #screamer {
     position: fixed; inset: 0;
-    background: #000;
-    z-index: 99999;
-    display: none;
-    align-items: center; justify-content: center;
+    background: #000; z-index: 99999;
+    display: none; align-items: center; justify-content: center;
     overflow: hidden;
   }
   #screamer.on { display: flex; }
   #screamer .face {
     font-family: 'IM Fell English', serif;
-    font-size: 40vw;
-    color: var(--alert);
+    font-size: 40vw; color: var(--alert);
     text-shadow: 0 0 40px #ff0000, 0 0 80px #8b0000;
     animation: scream .12s steps(2) infinite;
-    filter: contrast(2);
-    line-height: 1;
+    filter: contrast(2); line-height: 1;
   }
   @keyframes scream {
     0% { transform: translate(0) scale(1); }
@@ -698,8 +596,7 @@
   }
   #screamer .flash {
     position: absolute; inset: 0;
-    background: #8b0000;
-    opacity: 0;
+    background: #8b0000; opacity: 0;
     animation: flash .18s steps(2) infinite;
   }
   @keyframes flash {
@@ -707,7 +604,6 @@
     50% { opacity: .35; }
   }
 
-  /* ===== СКРИМЕР С СИЛУЭТОМ ===== */
   #silhouetteScream {
     position: fixed; inset: 0; z-index: 99999;
     background: #000;
@@ -722,37 +618,30 @@
 
   /* ===== MUTE ===== */
   #mute {
-    position: fixed;
-    bottom: 16px; left: 16px;
+    position: fixed; bottom: 16px; left: 16px;
     z-index: 9997;
     background: transparent;
     border: 1px solid rgba(212,197,169,.3);
     color: rgba(212,197,169,.6);
     font-family: 'Special Elite', monospace;
-    font-size: 11px;
-    padding: 6px 10px;
-    cursor: pointer;
-    letter-spacing: 1px;
+    font-size: 11px; padding: 6px 10px;
+    cursor: pointer; letter-spacing: 1px;
   }
   #mute:hover { color: var(--paper); border-color: var(--paper); }
 
   /* ===== ЗАТУХАНИЕ ===== */
   #blackout {
     position: fixed; inset: 0;
-    background: #000;
-    z-index: 99998;
-    opacity: 0;
-    pointer-events: none;
+    background: #000; z-index: 99998;
+    opacity: 0; pointer-events: none;
     transition: opacity 2.5s;
     display: flex; align-items: center; justify-content: center;
   }
   #blackout.on { opacity: 1; pointer-events: auto; }
   #blackout span {
     font-family: 'Caveat', cursive;
-    font-size: 34px;
-    color: var(--rose);
-    opacity: 0;
-    transition: opacity 1.5s .8s;
+    font-size: 34px; color: var(--rose);
+    opacity: 0; transition: opacity 1.5s .8s;
   }
   #blackout.on span { opacity: 1; }
 
@@ -765,9 +654,7 @@
   }
 
   /* ===== КРОВАВЫЙ ЭКРАН ===== */
-  #layer5b.bloody {
-    background: #8b0000 !important;
-  }
+  #layer5b.bloody { background: #8b0000 !important; }
   #layer5b.bloody #trapLight {
     background: radial-gradient(circle 140px at var(--tx,50%) var(--ty,50%),
       rgba(255,100,100,.25) 0%, rgba(80,0,0,.96) 70%), #3a0000;
@@ -802,18 +689,14 @@
   #trapNewspaper.show { opacity: 1; }
   #trapNewspaper .np-head {
     font-family: 'IM Fell English', serif;
-    font-size: 24px;
-    text-align: center;
+    font-size: 24px; text-align: center;
     border-bottom: 3px double var(--ink);
-    padding-bottom: 10px;
-    margin-bottom: 16px;
+    padding-bottom: 10px; margin-bottom: 16px;
   }
   #trapNewspaper .np-text {
     font-family: 'Special Elite', monospace;
-    font-size: 13px;
-    line-height: 1.8;
-    column-count: 2;
-    column-gap: 24px;
+    font-size: 13px; line-height: 1.8;
+    column-count: 2; column-gap: 24px;
     transition: all 2s;
   }
   #trapNewspaper .np-text.glitch-out {
@@ -822,10 +705,8 @@
     letter-spacing: 4px;
   }
 
-  /* ===== ФОН SKY.PNG В ЛОВУШКЕ ===== */
   #trapSky {
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background: #000;
     background-image: url('sky.png');
     background-size: cover;
@@ -837,39 +718,29 @@
   }
   #trapSky.show { opacity: 0.6; }
 
-  /* ===== ХОРОШАЯ КОНЦОВКА ===== */
   #layer5c.active { background: #f0ebe0 !important; }
   #goodEnding { background: #f0ebe0; }
   #goodScroll {
     transform: translateY(100vh);
     opacity: 0;
   }
-  #goodScroll.start {
-    animation: scrollUp 40s linear forwards;
-  }
+  #goodScroll.start { animation: scrollUp 40s linear forwards; }
   @keyframes scrollUp {
     0% { transform: translateY(100vh); opacity: 0; }
     10% { opacity: 1; }
     100% { transform: translateY(-100%); opacity: 1; }
   }
 
-  /* ===== КОНФЕТТИ В ТИТРАХ ===== */
   .confetti {
-    position: absolute;
-    width: 120px;
-    pointer-events: none;
-    z-index: 5;
+    position: absolute; width: 120px;
+    pointer-events: none; z-index: 5;
     opacity: 0.9;
   }
 
-  /* ===== ПРЕЛОАДЕР С РОЗОЙ ===== */
   #preloader {
-    position: fixed;
-    inset: 0;
+    position: fixed; inset: 0;
     background: var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     z-index: 100000;
     transition: opacity 1s ease;
   }
@@ -889,7 +760,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=IM+Fell+English:ital@0;1&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- ================= ТРИГГЕР-ВОРНИНГ ================= -->
 <div id="triggerWarning">
   <div class="tw-box">
     <div class="tw-title">ПРЕДУПРЕЖДЕНИЕ</div>
@@ -908,20 +778,18 @@
 <div class="dolls" id="dolls"></div>
 <button id="mute" aria-label="звук">ЗВУК: ВКЛ</button>
 
-<!-- ================= СЛОЙ 0 — ПИСЬМО ================= -->
 <div class="layer active" id="layer0">
   <div class="paper">
     <div class="typewriter" id="typewriter"></div>
     <div class="signature">sub rosa</div>
     <div class="input-row">
       <input type="text" id="answer" placeholder="введи пароль" autocomplete="off" spellcheck="false" maxlength="40">
-      <button class="stamp-btn" id="submitBtn" title="отправить">→</button>
-    </div>
+      <button class="stamp-btn" id="submitBtn" title="отправить">→</
+            </div>
     <div class="hint">пароль — то, чем подписался автор письма</div>
   </div>
 </div>
 
-<!-- ================= СЛОЙ 0b — ДЕТСКОЕ ПИСЬМО ================= -->
 <div class="layer" id="layer0b">
   <div class="paper" style="background:#e8dcc0;">
     <div class="headline" style="font-size:20px;border-bottom:2px solid var(--ink);padding-bottom:6px;">день поездки</div>
@@ -940,7 +808,6 @@
   </div>
 </div>
 
-<!-- ================= СЛОЙ 1b — ПИСЬМО МАТЕРИ ================= -->
 <div class="layer" id="layer1b">
   <div class="paper" style="background:#e0d4b8;">
     <div class="headline" style="font-size:18px;border-bottom:1px solid var(--ink);padding-bottom:6px;">ПИСЬМО · НЕ ОТПРАВЛЕНО</div>
@@ -954,7 +821,6 @@
   </div>
 </div>
 
-<!-- ================= СЛОЙ 1 — ГАЗЕТА / САД ================= -->
 <div class="layer" id="layer1">
   <div class="clipping" id="clipping1">
     <div class="tape"></div>
@@ -964,7 +830,6 @@
       <p class="dropcap">Розенберги вели тихую жизнь в своём крохотном, но очень уютном домишке. Все те люди, жившие поблизости, отзывались о них тепло, отмечая их отзывчивость и бытовую мудрость. Вот например даже обыкновенная ромашка на их территории становилась произведением искусства. Но они никогда не раскрывали секретов.</p>
     </div>
 
-    <!-- игровое поле -->
     <div class="garden" id="garden">
       <img id="gMari" class="g-item" src="mariwalk.png" alt="Мари">
       <img id="gBag"  class="g-item" src="bag.png" alt="мешок">
@@ -976,36 +841,34 @@
   </div>
 </div>
 
-<!-- ================= СЛОЙ 2 — КУЛЬТ РОЗЫ ================= -->
 <div class="layer" id="layer2">
   <div class="paper">
     <div class="headline" style="font-size:20px;border-bottom:1px solid var(--ink);padding-bottom:8px;">КУЛЬТ РОЗЫ</div>
     <p id="cultIntro" style="font-size:12.5px;line-height:1.7;margin-top:10px;">
       для правильного ухода за цветами, необходимо все сделать в правильной последовательности
     </p>
- <div class="archive" id="archive">
-  <div class="item" data-order="1" data-innocent="Обязательно попросить близких помочь Вам, ведь вместе веселее" data-terrible="НАЙТИ НЕВИННУЮ ДУШУ">
-    <span class="icon">?</span>
-    <span class="item-text">Обязательно попросить близких помочь Вам, ведь вместе веселее</span>
-  </div>
-  <div class="item" data-order="2" data-innocent="Подготовить правильное удобрение" data-terrible="ЗАСТАВИТЬ ПРОЙТИ ЕЁ ЧЕРЕЗ ТЕЛЕСНЫЕ ИСПЫТАНИЯ, А ПОСЛЕ ПОДГОТОВИТЬ ЕЁ К ЖЕРТВОПРИНОШЕНИЮ">
-    <span class="icon">?</span>
-    <span class="item-text">Подготовить правильное удобрение</span>
-  </div>
-  <div class="item" data-order="3" data-innocent="Выкопать аккуратную яму не повредив корни" data-terrible="ВЫКОПАТЬ ЯМУ ПОД КУСТАМИ РОЗ, НЕ ПОВРЕДИВ ИХ КОРНИ">
-    <span class="icon">?</span>
-    <span class="item-text">Выкопать аккуратную яму не повредив корни</span>
-  </div>
-  <div class="item" data-order="4" data-innocent="Держать все в тайне секреты садоводства" data-terrible="ДЕРЖАТЬ В ТАЙНЕ ЗАМЫСЕЛ. В ПРОТИВНОМ СЛУЧАЕ, РИТУАЛ НЕ БУДЕТ СЧИТАТЬСЯ СОВЕРШЕННЫМ, ДАЖЕ ЕСЛИ РОЗЫ ПОДАЛИ ЗНАК ГОТОВНОСТИ БОГА ДАРОВАТЬ СИЛУ">
-    <span class="icon">?</span>
-    <span class="item-text">Держать все в тайне секреты садоводства</span>
-  </div>
+    <div class="archive" id="archive">
+      <div class="item" data-order="1" data-innocent="Обязательно попросить близких помочь Вам, ведь вместе веселее" data-terrible="НАЙТИ НЕВИННУЮ ДУШУ">
+        <span class="icon">?</span>
+        <span class="item-text">Обязательно попросить близких помочь Вам, ведь вместе веселее</span>
+      </div>
+      <div class="item" data-order="2" data-innocent="Подготовить правильное удобрение" data-terrible="ЗАСТАВИТЬ ПРОЙТИ ЕЁ ЧЕРЕЗ ТЕЛЕСНЫЕ ИСПЫТАНИЯ, А ПОСЛЕ ПОДГОТОВИТЬ ЕЁ К ЖЕРТВОПРИНОШЕНИЮ">
+        <span class="icon">?</span>
+        <span class="item-text">Подготовить правильное удобрение</span>
+      </div>
+      <div class="item" data-order="3" data-innocent="Выкопать аккуратную яму не повредив корни" data-terrible="ВЫКОПАТЬ ЯМУ ПОД КУСТАМИ РОЗ, НЕ ПОВРЕДИВ ИХ КОРНИ">
+        <span class="icon">?</span>
+        <span class="item-text">Выкопать аккуратную яму не повредив корни</span>
+      </div>
+      <div class="item" data-order="4" data-innocent="Держать все в тайне секреты садоводства" data-terrible="ДЕРЖАТЬ В ТАЙНЕ ЗАМЫСЕЛ. В ПРОТИВНОМ СЛУЧАЕ, РИТУАЛ НЕ БУДЕТ СЧИТАТЬСЯ СОВЕРШЕННЫМ, ДАЖЕ ЕСЛИ РОЗЫ ПОДАЛИ ЗНАК ГОТОВНОСТИ БОГА ДАРОВАТЬ СИЛУ">
+        <span class="icon">?</span>
+        <span class="item-text">Держать все в тайне секреты садоводства</span>
+      </div>
     </div>
     <div class="order-hint" id="orderHint">нажми на карточки в правильном порядке</div>
   </div>
 </div>
 
-<!-- ================= СЛОЙ 3 — ДОСЬЕ ЭШТОНА ================= -->
 <div class="layer" id="layer3">
   <div class="paper">
     <div class="headline" style="font-size:19px;border-bottom:1px solid var(--ink);padding-bottom:8px;">ДЕЛО №□ · ЭШТОН РЕДФОРД</div>
@@ -1031,30 +894,23 @@
   </div>
 </div>
 
-<!-- ================= СЛОЙ 4 — КОМНАТА С ФОНАРИКОМ ================= -->
 <div class="layer" id="layer4">
   <div id="darkRoom" style="position:absolute;inset:0;background:#000;overflow:hidden;">
-    <!-- базовый фон -->
     <img id="roomBg" src="room.png" alt=""
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;">
 
-    <!-- слой затемнения с прорезью фонарика -->
     <div id="flashlightMask"
          style="position:absolute;inset:0;z-index:2;pointer-events:none;
                 background:radial-gradient(circle 160px at var(--rx,50%) var(--ry,50%),
                 rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.96) 75%, #000 100%);">
     </div>
 
-    <!-- контейнер для кликабельных точек -->
     <div id="roomPoints" style="position:absolute;inset:0;z-index:4;"></div>
 
-    <!-- красная стрелка-подсказка -->
     <img id="redArrow" src="red.png" alt="">
 
-    <!-- реплики / подложка -->
     <div id="roomSay"></div>
 
-    <!-- дверь -->
     <div id="escapeDoor"
          style="position:absolute;top:35%;left:50%;transform:translateX(-50%) scale(.1);
                 width:120px;height:200px;background:#1a0f0a;border:2px solid #3d1f18;
@@ -1066,24 +922,20 @@
   </div>
 </div>
 
-<!-- ================= СЛОЙ 5 — ФИНАЛ ================= -->
 <div class="layer" id="layer5">
   <div class="paper final">
     <h2>что стало с семьёй?</h2>
-
     <div style="font-family:'Special Elite',monospace;font-size:12px;line-height:1.7;text-align:left;margin:20px 0;border-top:1px solid var(--rose);border-bottom:1px solid var(--rose);padding:14px 0;">
       <p>Долорес была лишена родительских прав и вместе с мужем отправилась в тюрьму</p>
       <p>Младших братьев распределили по приёмным семьям или отдали под опеку социальных работников. Эмили училась в колледже на деньги, полученные с продажи родного брата.</p>
       <p>Мари сменили имя, чтобы тот не вспомнил травмирующие события. Отныне его зовут Эштон Редфорд</p>
     </div>
-
     <button class="btn rose" id="keepSecret">СОХРАНИТЬ ТАЙНУ</button>
     <button class="btn" id="tellTruth">РАССКАЗАТЬ ПРАВДУ</button>
-    <button class="btn" id="findCode" style="border-color:var(--dim);color:var(--dim);font-size:11px;">ВВЕСТИ КОД</button>
+    <button class="btn" id="findCode" style="border-color:var(--paper-old);color:var(--paper-old);font-size:11px;">ВВЕСТИ КОД</button>
   </div>
 </div>
 
-<!-- ================= СЛОЙ 5b — ЛОВУШКА ================= -->
 <div class="layer" id="layer5b">
   <div id="trapRoom" style="position:absolute;inset:0;background:#000;cursor:none;overflow:hidden;">
     <div id="trapSky"></div>
@@ -1091,29 +943,21 @@
          background:radial-gradient(circle 140px at var(--tx,50%) var(--ty,50%),
          rgba(255,240,200,.18) 0%, rgba(0,0,0,.96) 70%),#050403;
          z-index:2;"></div>
-
     <img id="trapKey" src="key_dark.png" alt=""
          style="position:absolute;top:60%;left:45%;width:60px;cursor:pointer;
          filter:brightness(.4);transition:filter .4s, transform .4s;z-index:3;">
-
     <div id="trapDoor" style="position:absolute;top:30%;left:50%;transform:translateX(-50%) scale(.1);
          width:120px;height:200px;background:#1a0f0a;border:2px solid #3d1f18;
          opacity:0;transition:transform 2s ease, opacity 1s ease;z-index:4;cursor:pointer;">
     </div>
-
     <div id="trapHits" style="position:absolute;inset:0;z-index:5;display:none;"></div>
-
     <div id="trapText" style="position:absolute;bottom:80px;left:0;right:0;text-align:center;
          font-family:'Special Elite',monospace;font-size:15px;line-height:1.9;
          color:#d4c5a9;opacity:0;transition:opacity 1.5s;z-index:10;padding:0 24px;">
     </div>
-
     <div id="runText" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;
          font-family:'IM Fell English',serif;font-size:20vw;color:#8b0000;
-         text-shadow:0 0 60px #ff0000;z-index:20;pointer-events:none;">
-      БЕГИ
-    </div>
-
+         text-shadow:0 0 60px #ff0000;z-index:20;pointer-events:none;">БЕГИ</div>
     <div id="trapChoice" style="position:absolute;inset:0;display:none;flex-direction:column;
          align-items:center;justify-content:center;gap:20px;z-index:30;">
       <div style="font-family:'Special Elite',monospace;font-size:14px;color:#d4c5a9;text-align:center;max-width:400px;">
@@ -1122,7 +966,6 @@
       <button class="btn rose" id="giveKey" style="font-size:14px;">ОТДАТЬ КЛЮЧ</button>
       <button class="btn" id="keepKey" style="font-size:14px;">НЕ ОТДАВАТЬ</button>
     </div>
-
     <div id="trapNewspaper">
       <div class="np-head">ЖЕНЩИНА ПРОДАЛА СЫНА КУЛЬТИСТАМ</div>
       <div class="np-text" id="npText">
@@ -1135,7 +978,6 @@
   </div>
 </div>
 
-<!-- ================= СЛОЙ 5c — ХОРОШАЯ КОНЦОВКА ================= -->
 <div class="layer" id="layer5c" style="background:#f0ebe0;">
   <div id="goodEnding" style="position:absolute;inset:0;overflow:hidden;">
     <img class="confetti" src="confetti.gif" alt="" style="top:5%;left:5%;">
@@ -1172,7 +1014,6 @@
   </div>
 </div>
 
-<!-- ================= МОДАЛКА ВВОДА КОДА ================= -->
 <div id="codeModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99990;align-items:center;justify-content:center;">
   <div style="background:#0d0b0a;border:1px solid #6b1f2a;padding:28px;max-width:360px;width:90%;text-align:center;">
     <div style="font-family:'Special Elite',monospace;color:#d4c5a9;font-size:13px;letter-spacing:1px;margin-bottom:16px;">ВВЕДИ КОД</div>
@@ -1185,20 +1026,18 @@
   </div>
 </div>
 
-<!-- ================= СКРИМЕРЫ ================= -->
 <div id="screamer">
   <div class="flash"></div>
   <div class="face">X</div>
 </div>
 <div id="silhouetteScream"><img src="silhouette.png" alt=""></div>
 
-<!-- ================= ЗАТУХАНИЕ ================= -->
 <div id="blackout"><span>sub rosa</span></div>
 
-<!-- ================= АУДИО КОНЦОВОК ================= -->
 <audio id="endingAudio1" src="digital_pain.mp3" preload="auto"></audio>
 <audio id="endingAudio2" src="digital_pain.mp3" preload="auto"></audio>
 <audio id="goodEndingAudio" src="september.mp3" preload="auto"></audio>
+
 <script>
 (function () {
   'use strict';
@@ -1418,7 +1257,8 @@
       setTimeout(function () { goTo(2); }, 1600);
     });
   }
-  /* ---------- САД / ПЕРЕТАСКИВАНИЕ (pointer events) ---------- */
+
+  /* ---------- САД / ПЕРЕТАСКИВАНИЕ (pointer + touch) ---------- */
   let gardenInited = false;
 
   function initGarden() {
@@ -1434,19 +1274,19 @@
 
     const IMG_BUSH_PIT = 'pit.png';
 
-    let step = 0;        // 0 старт, 1 мешок у Мари, 2 Мари у куста, 3 яма выкопана, 4 готово
-    let dragging = null; // текущий перетаскиваемый элемент
+    let step = 0;
+    let dragging = null;
     let offsetX = 0, offsetY = 0;
     let bagOffsetX = 0, bagOffsetY = 0;
+    let touchActive = false;
 
     function setHint(t) { if (hint) hint.textContent = t; }
-
     function getRect() { return garden.getBoundingClientRect(); }
 
-    // --- начать перетаскивание ---
     function startDrag(el, e) {
-      if (el === mari && step === 0) return; // Мари нельзя тащить без мешка
-      if (el === bag && step === 1) return;  // мешок прилип к Мари
+      if (e.type === 'mousedown' && touchActive) return;
+      if (el === mari && step === 0) return;
+      if (el === bag && step === 1) return;
 
       dragging = el;
       el.classList.add('carried');
@@ -1456,16 +1296,17 @@
       offsetX = (pt.clientX - r.left) - el.offsetLeft;
       offsetY = (pt.clientY - r.top)  - el.offsetTop;
 
-      // если тащим Мари с мешком — запоминаем смещение мешка
       if (el === mari && step >= 1 && step < 4) {
-        bagOffsetX = bag.offsetLeft - mari.offsetLeft;
+                bagOffsetX = bag.offsetLeft - mari.offsetLeft;
         bagOffsetY = bag.offsetTop  - mari.offsetTop;
       }
 
+      if (e.type === 'touchstart') touchActive = true;
+
       e.preventDefault();
+      e.stopPropagation();
     }
 
-    // --- процесс перетаскивания ---
     function moveDrag(e) {
       if (!dragging) return;
       e.preventDefault();
@@ -1475,7 +1316,6 @@
       let x = (pt.clientX - r.left) - offsetX;
       let y = (pt.clientY - r.top)  - offsetY;
 
-      // ограничиваем в пределах поля
       x = Math.max(0, Math.min(x, r.width  - dragging.offsetWidth));
       y = Math.max(0, Math.min(y, r.height - dragging.offsetHeight));
 
@@ -1483,7 +1323,6 @@
       dragging.style.top  = y + 'px';
       dragging.style.bottom = 'auto';
 
-      // мешок следует за Мари
       if (dragging === mari && step >= 1 && step < 4) {
         bag.style.left = (x + bagOffsetX) + 'px';
         bag.style.top  = (y + bagOffsetY) + 'px';
@@ -1491,35 +1330,34 @@
       }
     }
 
-    // --- закончить перетаскивание ---
     function endDrag(e) {
       if (!dragging) return;
       const el = dragging;
       el.classList.remove('carried');
       dragging = null;
+      touchActive = false;
 
-      // определяем, куда бросили
       const target = getDropTarget(el);
       handleDrop(el, target);
     }
 
-    // --- куда попал элемент (по координатам) ---
     function getDropTarget(el) {
       const er = el.getBoundingClientRect();
       const cx = er.left + er.width / 2;
       const cy = er.top  + er.height / 2;
 
-      function hit(target) {
+      function hit(target, pad) {
+        pad = pad || 0;
         const tr = target.getBoundingClientRect();
-        return cx >= tr.left && cx <= tr.right && cy >= tr.top && cy <= tr.bottom;
+        return cx >= tr.left - pad && cx <= tr.right + pad &&
+               cy >= tr.top  - pad && cy <= tr.bottom + pad;
       }
 
-      if (hit(mari)) return mari;
-      if (hit(bush)) return bush;
+      if (hit(mari, 24)) return mari;
+      if (hit(bush, 24)) return bush;
       return null;
     }
 
-    // --- обработка дропа ---
     function handleDrop(el, target) {
       // ШАГ 1: мешок на Мари
       if (step === 0 && el === bag && target === mari) {
@@ -1578,11 +1416,9 @@
         setHint('сначала перетащи Мари к розам');
         return;
       }
-
-      // если дроп не попал — возвращаем на место (не обязательно, можно оставить где упало)
     }
 
-    // --- слушатели на элементы ---
+    // --- слушатели: мышь + тач ---
     [bag, shovel, mari].forEach(function (el) {
       el.addEventListener('mousedown', function (e) { startDrag(el, e); });
       el.addEventListener('touchstart', function (e) { startDrag(el, e); }, { passive: false });
@@ -1741,7 +1577,8 @@
     beep(220, 0.3, 'sine', 0.06);
     goTo(4);
   });
-      /* ---------- КОМНАТА С ФОНАРИКОМ ---------- */
+
+  /* ---------- КОМНАТА С ФОНАРИКОМ ---------- */
   let roomInited = false;
 
   const ROOM_SEQUENCE = [
@@ -1765,10 +1602,8 @@
 
     let finalPhase = false;
     let doorTimer = null;
-    let sayTimer = null;
     let sayHideTimer = null;
 
-    // --- фонарик двигается сразу ---
     room.addEventListener('mousemove', function (e) {
       const r = room.getBoundingClientRect();
       const px = ((e.clientX - r.left) / r.width) * 100;
@@ -1777,17 +1612,18 @@
       mask.style.setProperty('--ry', py + '%');
     });
 
-    // --- показать реплику ---
     function showSay(text) {
       clearTimeout(sayHideTimer);
       say.textContent = text;
       say.classList.add('show');
+      say.style.opacity = '1';
+      say.style.display = 'block';
     }
     function hideSay() {
       say.classList.remove('show');
+      say.style.opacity = '0';
     }
 
-    // --- вступление ---
     showSay('все это время они запрещали мне открывать дальнюю комнату и говорили, что там просто скользко. Но я ничего не смог с собой поделать.');
 
     sayHideTimer = setTimeout(function () {
@@ -1800,15 +1636,15 @@
       }, 3000);
     }, 3500);
 
-    // --- точки ---
     function placePoint(idx) {
       if (idx >= ROOM_SEQUENCE.length) return;
       const p = ROOM_SEQUENCE[idx];
 
-      // стрелка НАД объектом
       arrow.style.left = p.x;
       arrow.style.top  = p.y;
       arrow.classList.add('show');
+      arrow.style.opacity = '1';
+      arrow.style.display = 'block';
 
       const point = document.createElement('div');
       point.style.cssText =
@@ -1826,6 +1662,7 @@
 
         point.remove();
         arrow.classList.remove('show');
+        arrow.style.opacity = '0';
 
         if (idx === ROOM_SEQUENCE.length - 1) {
           startFinale();
@@ -1840,7 +1677,6 @@
       points.appendChild(point);
     }
 
-    // --- финал ---
     function startFinale() {
       finalPhase = true;
 
@@ -1898,6 +1734,7 @@
       }, 1800);
     }
   }
+
   /* ---------- ФИНАЛ ---------- */
   document.getElementById('keepSecret').addEventListener('click', function () {
     const b = document.getElementById('blackout');
@@ -2053,9 +1890,8 @@
     glitch(document.querySelector('#layer5 .paper'));
     beep(90, 0.2, 'square', 0.08);
   }
-    /* ============================================================
-     ЛОВУШКА — финальная сцена
-     ============================================================ */
+
+  /* ---------- ЛОВУШКА ---------- */
   function startTrap() {
     var room = document.getElementById('trapRoom');
     var light = document.getElementById('trapLight');
