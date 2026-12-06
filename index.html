@@ -784,8 +784,8 @@
     <div class="signature">sub rosa</div>
     <div class="input-row">
       <input type="text" id="answer" placeholder="введи пароль" autocomplete="off" spellcheck="false" maxlength="40">
-      <button class="stamp-btn" id="submitBtn" title="отправить">→</
-            </div>
+      <button class="stamp-btn" id="submitBtn" title="отправить">→</button>
+    </div>
     <div class="hint">пароль — то, чем подписался автор письма</div>
   </div>
 </div>
@@ -1151,14 +1151,15 @@
   });
 
   /* ---------- переходы ---------- */
-  function goTo(n) {
+   function goTo(n) {
     if (n === state.layer) return;
     const cur = document.getElementById('layer' + state.layer);
     const next = document.getElementById('layer' + n);
+    if (!next) { console.warn('goTo: no layer', n); return; }
     if (cur) { cur.classList.add('exit'); cur.classList.remove('active'); }
     setTimeout(function () {
       if (cur) cur.classList.remove('exit');
-      if (next) next.classList.add('active');
+      next.classList.add('active');
       state.layer = n;
       updateDolls();
       if (n === 1) initGarden();
@@ -1212,13 +1213,12 @@
   function normalize(s) {
     return s.toLowerCase().replace(/\s+/g, ' ').trim();
   }
-   function checkPassword() {
+     function checkPassword() {
     const input = document.getElementById('answer');
     const val = normalize(input.value);
     if (val === PASSWORD) {
       beep(440, 0.15, 'sine', 0.06);
 
-      // Прямой показ layer0b, без goTo
       var l0 = document.getElementById('layer0');
       var l0b = document.getElementById('layer0b');
       if (l0) { l0.classList.remove('active'); l0.classList.add('exit'); }
@@ -1234,18 +1234,22 @@
       if (state.errors >= 3) { screamer(); state.errors = 0; }
     }
   }
-  var submitBtn = document.getElementById('submitBtn');   
-  submitBtn.addEventListener('click', checkPassword);   
-  submitBtn.addEventListener('touchstart', function (e) {     e.preventDefault();     
-  checkPassword();   }, { passive: false });
-    document.getElementById('answer').addEventListener('keydown', function (e) {
+
+  var submitBtn = document.getElementById('submitBtn');
+  submitBtn.addEventListener('click', checkPassword);
+  submitBtn.addEventListener('touchstart', function (e) {
+    e.preventDefault();
+    checkPassword();
+  }, { passive: false });
+
+  document.getElementById('answer').addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.keyCode === 13) {
       e.preventDefault();
       checkPassword();
     }
   });
   /* ---------- детское письмо ---------- */
-  function initLayer0b() {
+    function initLayer0b() {
     var d = document.getElementById('childDrawing');
     if (!d || d.dataset.bound) return;
     d.dataset.bound = '1';
@@ -1263,6 +1267,9 @@
       setTimeout(function () { goTo(1); }, 1400);
     }
 
+    d.addEventListener('click', onTap);
+    d.addEventListener('touchstart', onTap, { passive: false });
+  }
     d.addEventListener('click', onTap);
     d.addEventListener('touchstart', onTap, { passive: false });
     d.addEventListener('pointerdown', onTap);
