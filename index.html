@@ -1699,20 +1699,19 @@ function initGarden() {
     beep(220, 0.3, 'sine', 0.06);
     goTo(4);
   });
-    /* ---------- КОМНАТА С ФОНАРИКОМ ---------- */
+     /* ---------- КОМНАТА С ФОНАРИКОМ ---------- */
   let roomInited = false;
 
   const ROOM_SEQUENCE = [
-  { x: '12%', y: '68%', text: 'инструменты, видимо кладовая' },
-  { x: '88%', y: '80%', text: 'зачем им столько банок?' },
-  { x: '55%', y: '85%', text: 'а вот и сырость... Откуда тут такая лужа' },
-  { x: '50%', y: '38%', text: 'что это там на столе...' }
-];
+    { x: '12%', y: '68%', text: 'инструменты, видимо кладовая' },
+    { x: '88%', y: '80%', text: 'зачем им столько банок?' },
+    { x: '55%', y: '85%', text: 'а вот и сырость... Откуда тут такая лужа' },
+    { x: '50%', y: '38%', text: 'что это там на столе...' }
+  ];
 
-function initRoom() {
+  function initRoom() {
     if (roomInited) return;
     roomInited = true;
-    console.log('initRoom called');
 
     const room   = document.getElementById('darkRoom');
     const mask   = document.getElementById('flashlightMask');
@@ -1725,9 +1724,10 @@ function initRoom() {
     let inputLocked = true;
     let finalPhase = false;
     let doorTimer = null;
+    let sayTimer = null;
 
+    // --- фонарик двигается сразу ---
     room.addEventListener('mousemove', function (e) {
-      // фонарик двигается СРАЗУ, не зависимо от inputLocked
       const r = room.getBoundingClientRect();
       const px = ((e.clientX - r.left) / r.width) * 100;
       const py = ((e.clientY - r.top)  / r.height) * 100;
@@ -1735,41 +1735,49 @@ function initRoom() {
       mask.style.setProperty('--ry', py + '%');
     });
 
-    function showSay(text, delay) {
-      setTimeout(function () {
-        say.textContent = text;
-        say.classList.add('show');
-      }, delay || 0);
+    // --- показать реплику ---
+    function showSay(text) {
+      clearTimeout(sayTimer);
+      say.textContent = text;
+      say.classList.add('show');
+    }
+    function hideSay() {
+      say.classList.remove('show');
     }
 
-    showSay('все это время они запрещали мне открывать дальнюю комнату и говорили, что там просто скользко. Но я ничего не смог с собой поделать.', 400);
+    // --- вступление ---
+    showSay('все это время они запрещали мне открывать дальнюю комнату и говорили, что там просто скользко. Но я ничего не смог с собой поделать.');
 
-    setTimeout(function () {
-      say.classList.remove('show');
-    }, 3200);
+    sayTimer = setTimeout(function () {
+      hideSay();
+      setTimeout(function () {
+        showSay('днём, я стащил ключ, чтобы сейчас незаметно, одним глазком посмотреть');
 
-    showSay('днём, я стащил ключ, чтобы сейчас незаметно, одним глазком посмотреть', 3400);
+        setTimeout(function () {
+          hideSay();
+          inputLocked = false;
+          if (hint) { hint.textContent = 'найди красную стрелку'; hint.style.opacity = '.35'; }
+          placePoint(0);
+        }, 3000);
+      }, 600);
+    }, 3500);
 
-    setTimeout(function () {
-      say.classList.remove('show');
-      inputLocked = false;
-      if (hint) { hint.textContent = 'найди красную стрелку'; hint.style.opacity = '.35'; }
-      placePoint(0);
-    }, 5600);
-
+    // --- точки ---
     function placePoint(idx) {
       if (idx >= ROOM_SEQUENCE.length) return;
       const p = ROOM_SEQUENCE[idx];
 
+      // стрелка над точкой
       arrow.style.left = p.x;
       arrow.style.top  = p.y;
+      arrow.style.opacity = '1';
       arrow.classList.add('show');
 
       const point = document.createElement('div');
       point.style.cssText =
         'position:absolute;width:44px;height:44px;border-radius:50%;' +
         'left:' + p.x + ';top:' + p.y + ';transform:translate(-50%,-50%);' +
-        'cursor:pointer;';
+        'cursor:pointer;z-index:6;';
       point.dataset.idx = idx;
 
       point.addEventListener('click', function (ev) {
@@ -1777,17 +1785,17 @@ function initRoom() {
         if (finalPhase) return;
 
         beep(220, 0.12, 'sine', 0.05);
-        say.textContent = p.text;
-        say.classList.add('show');
+        showSay(p.text);
 
         point.remove();
         arrow.classList.remove('show');
+        arrow.style.opacity = '0';
 
         if (idx === ROOM_SEQUENCE.length - 1) {
           startFinale();
         } else {
           setTimeout(function () {
-            say.classList.remove('show');
+            hideSay();
             placePoint(idx + 1);
           }, 2600);
         }
@@ -1796,6 +1804,7 @@ function initRoom() {
       points.appendChild(point);
     }
 
+    // --- финал ---
     function startFinale() {
       finalPhase = true;
       inputLocked = true;
@@ -1813,8 +1822,7 @@ function initRoom() {
         room.classList.remove('idle-shake');
         door.style.opacity = '1';
         door.style.transform = 'translateX(-50%) scale(1)';
-        say.textContent = 'надо уходить. сейчас.';
-        say.classList.add('show');
+        showSay('надо уходить. сейчас.');
 
         doorTimer = setTimeout(function () {
           showSilhouetteScream();
@@ -1851,12 +1859,10 @@ function initRoom() {
       setTimeout(function () {
         ov.classList.remove('on');
         door.dataset.clicked = '';
-        say.textContent = 'надо бежать.';
-        say.classList.add('show');
+        showSay('надо бежать.');
       }, 1800);
     }
   }
-
   /* ---------- ФИНАЛ ---------- */
   document.getElementById('keepSecret').addEventListener('click', function () {
     const b = document.getElementById('blackout');
